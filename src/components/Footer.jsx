@@ -18,6 +18,7 @@ function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Shujaa Hussain. All rights reserved.</span>
+        <a href="https://shujaa-portfolio.hatchable.site/admin.html" target="_blank" rel="noreferrer">Owner dashboard ↗</a>
         <a href="#home">Back to top ↑</a>
       </div>
     </footer>
