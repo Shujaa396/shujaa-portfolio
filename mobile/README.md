@@ -7,7 +7,7 @@ This folder contains the Flutter app source. It signs in with Firebase Authentic
 From a terminal opened in this `mobile` folder:
 
 ```powershell
-flutter create --platforms=android --org com.shujaa .
+flutter create --platforms=android --org com.shujaa --project-name shujaa_portfolio_manager .
 flutter pub get
 ```
 
