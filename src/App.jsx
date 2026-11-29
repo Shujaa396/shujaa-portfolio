@@ -4,10 +4,13 @@ import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
+import DemoShowcase from './components/DemoShowcase.jsx'
+import ReviewSection from './components/ReviewSection.jsx'
 import Services from './components/Services.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import './App.css'
+import './components/PortfolioExtras.css'
 
 function App() {
   return (
@@ -18,6 +21,8 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <DemoShowcase />
+        <ReviewSection />
         <Services />
         <Contact />
       </main>
