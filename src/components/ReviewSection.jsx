@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Star } from 'lucide-react'
-
-const API = 'https://shujaa-portfolio.hatchable.site/api'
+import { createReview, getApprovedReviews } from '../lib/firestore.js'
 
 function ReviewSection() {
   const [reviews, setReviews] = useState([])
@@ -13,9 +12,7 @@ function ReviewSection() {
 
   async function loadReviews() {
     try {
-      const response = await fetch(API + '/reviews')
-      if (!response.ok) throw new Error('Reviews are temporarily unavailable.')
-      const data = await response.json()
+      const data = await getApprovedReviews()
       setReviews(data.reviews || [])
       setStats(data.stats || { count: 0, average: 0 })
     } catch {
@@ -31,27 +28,21 @@ function ReviewSection() {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
+    if (data.get('website')) return
     setSending(true)
     setFeedback('')
     try {
-      const response = await fetch(API + '/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.get('name'),
-          email: data.get('email'),
-          rating,
-          message: data.get('message'),
-          website: data.get('website'),
-        }),
+      await createReview({
+        name: data.get('name'),
+        email: data.get('email'),
+        rating,
+        message: data.get('message'),
       })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Your review could not be submitted.')
       form.reset()
       setRating(5)
       setFeedback('Thank you! Your review has been received and will appear after approval.')
     } catch (error) {
-      setFeedback(error.message)
+      setFeedback(error.message || 'Your review could not be submitted.')
     } finally {
       setSending(false)
     }

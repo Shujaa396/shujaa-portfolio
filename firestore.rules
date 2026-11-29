@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == "webshujaa396@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    // Public submissions are accepted only through the server-side Vercel API.
+    // Firebase Admin SDK writes bypass these client rules.
+    match /enquiries/{id} {
+      allow create: if false;
+      allow read, update, delete: if isOwner();
+    }
+
+    match /reviews/{id} {
+      allow create: if false;
+      allow read: if isOwner() || resource.data.status == "approved";
+      allow update, delete: if isOwner();
+    }
+
+    match /mobile_notifications/{id} {
+      allow read, write: if isOwner();
+    }
+
+    match /mobile_devices/{id} {
+      allow read, write: if isOwner();
+    }
+  }
+}

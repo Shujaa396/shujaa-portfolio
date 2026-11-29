@@ -9,10 +9,15 @@ import ReviewSection from './components/ReviewSection.jsx'
 import Services from './components/Services.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import Admin from './pages/Admin.jsx'
 import './App.css'
 import './components/PortfolioExtras.css'
 
 function App() {
+  if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
+    return <Admin />
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       <Navbar />
