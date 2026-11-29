@@ -9,11 +9,22 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 const ownerEmail = 'webshujaa396@gmail.com';
 final localNotifications = FlutterLocalNotificationsPlugin();
 
+Future<void> ensureNotificationChannel() async {
+  final androidPlugin = localNotifications.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+  await androidPlugin?.createNotificationChannel(const AndroidNotificationChannel(
+    'portfolio_updates',
+    'Portfolio updates',
+    description: 'New portfolio enquiries and reviews',
+    importance: Importance.max,
+  ));
+}
+
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   const android = AndroidInitializationSettings('@mipmap/ic_launcher');
   await localNotifications.initialize(const InitializationSettings(android: android));
+  await ensureNotificationChannel();
   // Notification payloads are displayed by Android automatically while the
   // app is backgrounded. Show a local notification only for data-only pushes.
   if (message.notification == null) {
@@ -34,6 +45,7 @@ Future<void> main() async {
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   const android = AndroidInitializationSettings('@mipmap/ic_launcher');
   await localNotifications.initialize(const InitializationSettings(android: android));
+  await ensureNotificationChannel();
   runApp(const PortfolioManagerApp());
 }
 
