@@ -41,6 +41,6 @@ Connect the Android phone with USB debugging enabled, or use `flutter devices` t
 
 ## Push notification status
 
-The app requests notification permission, registers an FCM device token, handles foreground messages, and includes a background-message handler. **A push sender still needs to be configured** to send FCM messages when a new enquiry or review is created. Firestore does not automatically send push notifications. The sender can be a secured Vercel Function using Firebase Admin credentials or a Firebase Cloud Function. Never commit service-account JSON/private keys or sender credentials to this repository.
+The app requests notification permission, registers an FCM device token, handles foreground messages, and includes a background-message handler. **A push sender still needs to be configured** to send FCM messages when a new enquiry or review is created. Firestore does not automatically send push notifications. The Vercel sender is included in the repository at `api/enquiries.js` and `api/reviews.js`; add the sensitive `FIREBASE_SERVICE_ACCOUNT_JSON` and `FIREBASE_PROJECT_ID` variables to Vercel as described in the root `FIREBASE_MIGRATION.md`. The app must be installed and signed in once so the sender has an FCM device token to target. Never commit service-account JSON/private keys or sender credentials to this repository.
 
 The app is restricted to the verified owner account. Enquiries are never public-readable.
