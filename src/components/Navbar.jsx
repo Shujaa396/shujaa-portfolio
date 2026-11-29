@@ -7,13 +7,14 @@ const links = [
   ['About', '#about'],
   ['Skills', '#skills'],
   ['Projects', '#projects'],
+  ['Demos', '#demos'],
+  ['Reviews', '#reviews'],
   ['Services', '#services'],
   ['Contact', '#contact'],
 ]
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-
   const closeMenu = () => setMenuOpen(false)
 
   return (
@@ -33,7 +34,7 @@ function Navbar() {
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setMenuOpen(open => !open)}
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
