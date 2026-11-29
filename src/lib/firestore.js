@@ -1,5 +1,5 @@
 const PROJECT_ID = 'shujaa-portfolio-manager'
-const API_KEY = import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyDMiN7lXPLT1eWk7LFE3iXw_3mpih_4B8'
+const API_KEY = import.meta.env.VITE_FIREBASE_API_KEY
 const ROOT = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`
 
 function encodeValue(value) {
@@ -29,6 +29,7 @@ function decodeDocument(document) {
 }
 
 async function request(path, options = {}) {
+  if (!API_KEY) throw new Error('Firebase is not configured yet. Please try again later.')
   const response = await fetch(`${ROOT}/${path}${path.includes('?') ? '&' : '?'}key=${API_KEY}`, {
     ...options,
     headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
