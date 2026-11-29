@@ -1,44 +1,69 @@
-# Firebase Firestore migration
+# Firebase + Vercel migration
 
-The public contact form, review submission/display, and owner web inbox are being moved from the private Hatchable backend to Firebase. Hatchable is intentionally left unchanged as a backup.
+The portfolio's public contact form and review submissions use server-side Vercel API routes backed by Firebase Firestore. The owner web inbox and Flutter Android manager use Firebase Authentication and Firestore. New submissions are also sent to the owner's Android device through Firebase Cloud Messaging (FCM), once the app is installed and its device token is registered.
+
+Hatchable is intentionally left unchanged as a backup.
 
 ## One-time Firebase setup
 
 1. Open Firebase Console and select `shujaa-portfolio-manager`.
-2. Open **Build → Firestore Database** and create the database in production mode. Choose a region close to your users (Singapore is a reasonable option if available).
-3. Open **Project settings → General → Your apps**. Add a **Web app** if one does not already exist.
-4. Copy the Web API key from the Web app's Firebase config.
-5. In Vercel, open the existing `shujaa-portfolio` project → **Settings → Environment Variables**. Add `VITE_FIREBASE_API_KEY` with that Web app API key for Production, Preview, and Development. Redeploy after adding it.
-6. From this repository's root folder, run:
+2. Enable **Authentication → Sign-in method → Email/Password**.
+3. Create **Firestore Database** in production mode. Choose a region close to your users.
+4. Add a Firebase **Web app** under Project settings → General → Your apps. Copy its Web API key.
+5. Confirm the owner account `webshujaa396@gmail.com` exists and its email is verified.
+6. Under Project settings → Service accounts, generate a private key for the Firebase Admin SDK. Keep this JSON private; never upload it to GitHub or send it in chat.
+7. In Google Cloud Console for this Firebase project, ensure the **Firebase Cloud Messaging API** is enabled.
 
-   ```bash
-   npm install
-   npm install --global firebase-tools
-   firebase login
-   firebase deploy --only firestore:rules
-   ```
+## One-time Vercel setup
 
-   The included `.firebaserc` targets `shujaa-portfolio-manager`. Confirm that this is the intended Firebase project before deploying rules.
+In the existing Vercel project `shujaa-portfolio`, add these environment variables:
 
-## Owner inbox
+| Variable | Value | Target |
+|---|---|---|
+| `VITE_FIREBASE_API_KEY` | Firebase Web app API key | Production, Preview, Development |
+| `FIREBASE_PROJECT_ID` | `shujaa-portfolio-manager` | Production, Preview, Development |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | Entire Firebase Admin service-account JSON | Production (and Preview if you test preview deployments) |
 
-After the site is deployed and the Firestore database/rules are configured, open `https://shujaa-portfolio.vercel.app/admin`.
+Set `FIREBASE_SERVICE_ACCOUNT_JSON` as a sensitive/encrypted variable in Vercel. Do not put the private key in a `VITE_*` variable. Redeploy after adding variables.
 
-- Sign in with the verified Firebase owner account `webshujaa396@gmail.com`.
-- The Enquiries tab lists private contact requests and lets the owner mark them contacted/closed or reply by email.
-- The Reviews tab lists pending and approved reviews, allows approval/rejection, and supports a public owner reply.
-- The page uses Firebase Authentication ID tokens for owner-only Firestore requests. It does not store the password or persist the session after a page refresh.
-- Never make enquiry reads public.
+The Vercel API routes `/api/enquiries` and `/api/reviews` validate and save public submissions using Firebase Admin. They then write a private notification-history record and send an FCM push to registered mobile devices. If no device has registered yet, the enquiry/review is still saved normally.
 
-## Security model
+## Deploy Firestore rules
 
-- Anyone can submit a new enquiry or a pending review, subject to strict field validation.
-- Visitors can read approved reviews only.
-- Only the verified owner account `webshujaa396@gmail.com` can read enquiries, moderate reviews, or access mobile notification records.
-- Do not change the rules to open read access to enquiries.
+From the repository root:
 
-## Still required for the Android manager
+```powershell
+npm install
+npm install --global firebase-tools
+firebase login
+firebase deploy --only firestore:rules
+```
 
-The Flutter Portfolio Manager has not yet been migrated in this change. The app needs Firebase Authentication + Firestore access, and background notifications need a configured push sender (Firebase Cloud Messaging or OneSignal). Do not commit `google-services.json`, service-account private keys, OneSignal REST keys, or other credentials to GitHub. Configure those privately in the relevant Firebase/Vercel consoles.
+The included `.firebaserc` targets `shujaa-portfolio-manager`. Confirm the project selection before deploying. The rules intentionally block public client-side writes; the Vercel API uses the server-only Admin SDK, which bypasses client rules. Visitors can read approved reviews only. Enquiries remain owner-only.
 
-Hatchable currently contains zero enquiry records and zero review records, so there are no existing records to import. Keep the Hatchable project until the Firebase website and mobile manager are fully tested.
+## Owner web inbox
+
+After the deployment and Firebase setup, open:
+
+`https://shujaa-portfolio.vercel.app/admin`
+
+Sign in with the verified owner account `webshujaa396@gmail.com`. The Enquiries tab lists private contact requests and lets the owner mark them contacted/closed or reply by email. The Reviews tab allows approval/rejection and a public owner reply. The page uses Firebase Authentication ID tokens for owner-only Firestore access.
+
+## Android manager
+
+Flutter source is in `mobile/`. Follow [mobile/README.md](mobile/README.md) to create the Android project wrapper, add the Firebase Android configuration locally, and build/install the app.
+
+The app:
+- Signs in with the verified owner account.
+- Streams enquiries and reviews from Firestore.
+- Updates enquiry status and moderates reviews.
+- Registers its FCM token in the owner-only `mobile_devices` collection.
+- Displays foreground and background FCM notifications and notification history.
+
+After the Android app is installed and signed in once, new website enquiries and reviews can trigger FCM pushes even when the app is backgrounded or closed, subject to Android notification permission and device battery/background restrictions.
+
+## Credentials and billing
+
+Never commit `google-services.json`, Firebase service-account JSON/private keys, FCM credentials, or other secrets. Configure them only in Firebase/Vercel consoles. This architecture uses Firebase Authentication, Firestore, and FCM plus Vercel Functions; it does not require the Hatchable paid public-visibility upgrade. Monitor free-tier quotas and Vercel function limits.
+
+Hatchable currently contains zero enquiry records and zero review records, so there are no existing records to import. Keep Hatchable as a backup until the Firebase site and Android app have been tested end to end.
