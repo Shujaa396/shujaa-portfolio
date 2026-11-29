@@ -1,6 +1,6 @@
 # Firebase Firestore migration
 
-The portfolio's public contact form and public review list now use Firestore instead of the private Hatchable URL. Hatchable is intentionally left unchanged as a backup.
+The public contact form, review submission/display, and owner web inbox are being moved from the private Hatchable backend to Firebase. Hatchable is intentionally left unchanged as a backup.
 
 ## One-time Firebase setup
 
@@ -20,6 +20,16 @@ The portfolio's public contact form and public review list now use Firestore ins
 
    The included `.firebaserc` targets `shujaa-portfolio-manager`. Confirm that this is the intended Firebase project before deploying rules.
 
+## Owner inbox
+
+After the site is deployed and the Firestore database/rules are configured, open `https://shujaa-portfolio.vercel.app/admin`.
+
+- Sign in with the verified Firebase owner account `webshujaa396@gmail.com`.
+- The Enquiries tab lists private contact requests and lets the owner mark them contacted/closed or reply by email.
+- The Reviews tab lists pending and approved reviews, allows approval/rejection, and supports a public owner reply.
+- The page uses Firebase Authentication ID tokens for owner-only Firestore requests. It does not store the password or persist the session after a page refresh.
+- Never make enquiry reads public.
+
 ## Security model
 
 - Anyone can submit a new enquiry or a pending review, subject to strict field validation.
@@ -27,9 +37,8 @@ The portfolio's public contact form and public review list now use Firestore ins
 - Only the verified owner account `webshujaa396@gmail.com` can read enquiries, moderate reviews, or access mobile notification records.
 - Do not change the rules to open read access to enquiries.
 
-## Important remaining work
+## Still required for the Android manager
 
-- The Firestore database and rules must be enabled/deployed in Firebase before the new forms can save data.
-- The owner moderation dashboard and the Flutter Portfolio Manager's API integration still need to be moved from Hatchable to Firebase. This change migrates the public website's enquiry submission and approved-review display/submission only.
-- Hatchable currently contains zero enquiry records and zero review records, so there are no existing records to import.
-- Keep the Hatchable project until the Firebase website and mobile manager are fully tested.
+The Flutter Portfolio Manager has not yet been migrated in this change. The app needs Firebase Authentication + Firestore access, and background notifications need a configured push sender (Firebase Cloud Messaging or OneSignal). Do not commit `google-services.json`, service-account private keys, OneSignal REST keys, or other credentials to GitHub. Configure those privately in the relevant Firebase/Vercel consoles.
+
+Hatchable currently contains zero enquiry records and zero review records, so there are no existing records to import. Keep the Hatchable project until the Firebase website and mobile manager are fully tested.
