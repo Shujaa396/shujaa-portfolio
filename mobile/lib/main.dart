@@ -14,14 +14,18 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   const android = AndroidInitializationSettings('@mipmap/ic_launcher');
   await localNotifications.initialize(const InitializationSettings(android: android));
-  const details = NotificationDetails(
-    android: AndroidNotificationDetails('portfolio_updates', 'Portfolio updates',
-      channelDescription: 'New portfolio enquiries and reviews',
-      importance: Importance.max, priority: Priority.high),
-  );
-  await localNotifications.show(message.hashCode,
-    message.notification?.title ?? 'Portfolio update',
-    message.notification?.body ?? 'You have a new update.', details);
+  // Notification payloads are displayed by Android automatically while the
+  // app is backgrounded. Show a local notification only for data-only pushes.
+  if (message.notification == null) {
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails('portfolio_updates', 'Portfolio updates',
+        channelDescription: 'New portfolio enquiries and reviews',
+        importance: Importance.max, priority: Priority.high),
+    );
+    await localNotifications.show(message.hashCode,
+      message.data['title'] ?? 'Portfolio update',
+      message.data['body'] ?? 'You have a new update.', details);
+  }
 }
 
 Future<void> main() async {
