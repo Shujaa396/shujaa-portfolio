@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Mail, MapPin, Send } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
+import { createEnquiry } from '../lib/firestore.js'
 
 const contactEmail = 'webshujaa396@gmail.com'
-const API = 'https://shujaa-portfolio.hatchable.site/api'
 
 function Contact() {
   const [feedback, setFeedback] = useState('')
@@ -14,23 +14,17 @@ function Contact() {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
+    if (data.get('website')) return
     setSending(true)
     setFeedback('')
     try {
-      const response = await fetch(API + '/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.get('name'),
-          email: data.get('email'),
-          businessType: data.get('businessType'),
-          subject: data.get('subject'),
-          message: data.get('message'),
-          website: data.get('website'),
-        }),
+      await createEnquiry({
+        name: data.get('name'),
+        email: data.get('email'),
+        businessType: data.get('businessType'),
+        subject: data.get('subject'),
+        message: data.get('message'),
       })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Your message could not be sent.')
       form.reset()
       setFeedback('Your message has been received. I will get back to you as soon as possible.')
     } catch (error) {
