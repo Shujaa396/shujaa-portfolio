@@ -53,5 +53,9 @@ service cloud.firestore {
     match /mobile_notifications/{id} {
       allow read, write: if isOwner();
     }
+
+    match /mobile_devices/{id} {
+      allow read, write: if isOwner();
+    }
   }
 }
