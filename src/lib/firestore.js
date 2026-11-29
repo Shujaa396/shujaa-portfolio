@@ -39,36 +39,33 @@ async function request(path, options = {}) {
   return payload
 }
 
+async function submit(path, data) {
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+  const payload = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(payload.error || 'Your submission could not be saved.')
+  return payload
+}
+
 export async function createEnquiry(data) {
-  const fields = {
+  return submit('/api/enquiries', {
     name: data.name.trim(),
     email: data.email.trim().toLowerCase(),
-    business_type: data.businessType || '',
+    businessType: data.businessType || '',
     subject: data.subject.trim(),
     message: data.message.trim(),
-    status: 'new',
-    created_at: new Date().toISOString(),
-  }
-  await request('enquiries', {
-    method: 'POST',
-    body: JSON.stringify({ fields: Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, encodeValue(value)])) }),
   })
 }
 
 export async function createReview(data) {
-  const fields = {
-    display_name: data.name.trim(),
+  return submit('/api/reviews', {
+    name: data.name.trim(),
     email: (data.email || '').trim().toLowerCase(),
     rating: Number(data.rating),
     message: data.message.trim(),
-    status: 'pending',
-    owner_reply: '',
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  }
-  await request('reviews', {
-    method: 'POST',
-    body: JSON.stringify({ fields: Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, encodeValue(value)])) }),
   })
 }
 
