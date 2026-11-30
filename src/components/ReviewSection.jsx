@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star, X } from 'lucide-react'
 
 const API = '/api'
 
@@ -12,8 +12,8 @@ function ReviewSection() {
   const [sending, setSending] = useState(false)
   const [feedback, setFeedback] = useState('')
   const [activeReview, setActiveReview] = useState(0)
+  const [formOpen, setFormOpen] = useState(false)
   const reduceMotion = useReducedMotion()
-  const goToReview = direction => setActiveReview(index => (index + direction + reviews.length) % reviews.length)
 
   async function loadReviews() {
     try {
@@ -23,13 +23,17 @@ function ReviewSection() {
       setReviews(data.reviews || [])
       setStats(data.stats || { count: 0, average: 0 })
     } catch {
-      setFeedback('The review service is being connected. Please check back shortly.')
+      setFeedback('Reviews are temporarily unavailable. Please try again later.')
     } finally {
       setLoading(false)
     }
   }
 
   useEffect(() => { loadReviews() }, [])
+
+  function moveReview(direction) {
+    setActiveReview(index => (index + direction + reviews.length) % reviews.length)
+  }
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -53,7 +57,8 @@ function ReviewSection() {
       if (!response.ok) throw new Error(result.error || 'Your review could not be submitted.')
       form.reset()
       setRating(5)
-      setFeedback('Thank you! Your review has been received and will appear after approval.')
+      setFeedback('Thank you. Your review has been received and will appear after approval.')
+      setFormOpen(false)
     } catch (error) {
       setFeedback(error.message)
     } finally {
@@ -61,58 +66,103 @@ function ReviewSection() {
     }
   }
 
+  const active = reviews[activeReview]
+  const previous = reviews.length > 1 ? reviews[(activeReview - 1 + reviews.length) % reviews.length] : null
+  const next = reviews.length > 1 ? reviews[(activeReview + 1) % reviews.length] : null
+
+  function ReviewCard({ review, side = false }) {
+    if (!review) return null
+    return (
+      <article className={side ? 'review-card-3d review-side-card' : 'review-card-3d review-main-card'}>
+        <div className="review-card-topline">
+          <span className="review-quote-icon"><Quote size={side ? 16 : 21} /></span>
+          <span className="review-card-stars">{[1, 2, 3, 4, 5].map(n => <Star key={n} size={side ? 11 : 14} fill={n <= review.rating ? 'currentColor' : 'none'} />)}</span>
+        </div>
+        <p>{review.message}</p>
+        <div className="review-author">
+          <div className="review-avatar">{(review.display_name || 'C').trim().charAt(0).toUpperCase()}</div>
+          <div><b>{review.display_name}</b><span>{new Date(review.created_at).toLocaleDateString()}</span></div>
+          {!side && <span className="review-approved">VERIFIED FEEDBACK</span>}
+        </div>
+        {!side && review.owner_reply && <div className="owner-reply"><b>Reply from Shujaa</b><p>{review.owner_reply}</p></div>}
+      </article>
+    )
+  }
+
   return (
     <section className="section-shell reviews-section" id="reviews">
-      <div className="container">
-        <div className="section-heading section-heading-row">
-          <div>
-            <p className="eyebrow">CLIENT FEEDBACK <span className="eyebrow-rule" /></p>
-            <h2>Trust is built <span className="text-gradient">together.</span></h2>
-          </div>
-          <div className="review-score">
-            <strong>{stats.count ? stats.average.toFixed(1) : '—'}</strong>
-            <span className="review-stars" aria-label="Average rating">
-              {[1, 2, 3, 4, 5].map(n => <Star key={n} size={14} fill={stats.count && n <= Math.round(stats.average) ? 'currentColor' : 'none'} />)}
-            </span>
-            <small>{stats.count} approved {stats.count === 1 ? 'review' : 'reviews'}</small>
-          </div>
+      <div className="container review-container">
+        <div className="review-heading">
+          <p className="eyebrow">KIND WORDS <span className="eyebrow-rule" /></p>
+          <h2>Experiences that <span className="text-gradient">speak for themselves.</span></h2>
+          <p className="review-intro">A little feedback goes a long way. Here’s what people have shared about working together.</p>
+          {stats.count > 0 && <div className="review-summary">
+            <span className="review-summary-stars">{[1, 2, 3, 4, 5].map(n => <Star key={n} size={13} fill={n <= Math.round(stats.average) ? 'currentColor' : 'none'} />)}</span>
+            <strong>{stats.average.toFixed(1)} / 5</strong><span>·</span><span>{stats.count} approved {stats.count === 1 ? 'review' : 'reviews'}</span>
+          </div>}
         </div>
-        <div className="reviews-layout">
-          <div className="review-showcase">
-            <div className="review-showcase-top"><span><i /> REAL CLIENT EXPERIENCES</span><span>{reviews.length ? `${String(activeReview + 1).padStart(2, '0')} / ${String(reviews.length).padStart(2, '0')}` : 'YOUR FEEDBACK'}</span></div>
-            {loading && <div className="review-empty">Loading approved reviews…</div>}
-            {!loading && reviews.length === 0 && <div className="review-empty"><Star size={22} /><b>Your feedback could be featured here.</b><span>Reviews from genuine clients and visitors appear here after they have been approved.</span></div>}
-            {reviews.length > 0 && <div className="review-stage" aria-live="polite">
-              <div className="review-card-shadow review-card-shadow-back" />
-              <div className="review-card-shadow review-card-shadow-front" />
-              <AnimatePresence mode="wait">
-                <motion.article key={reviews[activeReview]?.id} className="review-card review-card-3d"
-                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, rotateY: 13, rotateX: 5, scale: .96 }}
-                  animate={{ opacity: 1, y: 0, rotateY: 0, rotateX: 0, scale: 1 }}
-                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -16, rotateY: -10, scale: .97 }}
-                  transition={{ duration: reduceMotion ? .15 : .55, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={reduceMotion ? {} : { y: -7, rotateX: 2, rotateY: -2 }}>
-                  <div className="review-card-topline"><span className="review-quote-icon"><Quote size={20} /></span><span className="review-card-stars">{[1, 2, 3, 4, 5].map(n => <Star key={n} size={14} fill={n <= reviews[activeReview].rating ? 'currentColor' : 'none'} />)}</span></div>
-                  <p>{reviews[activeReview].message}</p>
-                  <div className="review-author"><div className="review-avatar">{(reviews[activeReview].display_name || 'C').trim().charAt(0).toUpperCase()}</div><div><b>{reviews[activeReview].display_name}</b><span>{new Date(reviews[activeReview].created_at).toLocaleDateString()}</span></div><span className="review-approved">APPROVED</span></div>
-                  {reviews[activeReview].owner_reply && <div className="owner-reply"><b>Reply from Shujaa</b><p>{reviews[activeReview].owner_reply}</p></div>}
-                </motion.article>
-              </AnimatePresence>
-            </div>}
-            {reviews.length > 1 && <div className="review-carousel-controls"><span>Swipe through the feedback</span><div><button type="button" aria-label="Previous review" onClick={() => goToReview(-1)}><ArrowLeft size={16} /></button><button type="button" aria-label="Next review" onClick={() => goToReview(1)}><ArrowRight size={16} /></button></div></div>}
+
+        <div className="review-carousel" aria-label="Client review carousel">
+          <div className="review-carousel-stage">
+            {previous && <div className="review-side-wrap review-side-left"><ReviewCard review={previous} side /></div>}
+            {next && <div className="review-side-wrap review-side-right"><ReviewCard review={next} side /></div>}
+            <div className="review-center-wrap" aria-live="polite">
+              {loading ? <div className="review-empty">Loading approved reviews…</div> :
+                active ? <AnimatePresence mode="wait">
+                  <motion.div key={active.id}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18, rotateY: 8, scale: .97 }}
+                    animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12, rotateY: -8, scale: .97 }}
+                    transition={{ duration: reduceMotion ? .15 : .5, ease: [0.22, 1, 0.36, 1] }}>
+                    <ReviewCard review={active} />
+                  </motion.div>
+                </AnimatePresence> :
+                <div className="review-empty">
+                  <span className="review-empty-stars">★★★★★</span>
+                  <b>Your feedback could be featured here.</b>
+                  <span>Approved reviews from genuine clients will appear in this carousel.</span>
+                </div>}
+            </div>
           </div>
-          <form className="review-form" onSubmit={handleSubmit}>
-            <div className="form-heading"><span>Share your experience</span><span className="form-required">* Required fields</span></div>
-            <p className="review-form-copy">Feedback is welcome. Reviews are checked before appearing publicly.</p>
-            <label>Your name<input name="name" required minLength="2" maxLength="80" placeholder="Your name" /></label>
-            <label>Email <small>(optional, never shown publicly)</small><input name="email" type="email" maxLength="254" placeholder="you@example.com" /></label>
-            <div className="rating-picker"><span>Your rating</span><div role="group" aria-label="Choose a rating">{[1, 2, 3, 4, 5].map(n => <button key={n} type="button" className={n <= rating ? 'selected' : ''} aria-label={n + ' stars'} onClick={() => setRating(n)}><Star size={22} fill={n <= rating ? 'currentColor' : 'none'} /></button>)}</div></div>
-            <label>Your review<textarea name="message" required minLength="20" maxLength="1200" rows="4" placeholder="Tell visitors about your experience…" /></label>
-            <label className="review-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex="-1" autoComplete="off" /></label>
-            <button className="button button-primary form-submit" type="submit" disabled={sending}>{sending ? 'Submitting…' : 'Submit review'} <ArrowUpRight size={15} /></button>
-            {feedback && <p className="form-feedback" role="status">{feedback}</p>}
-          </form>
+
+          {reviews.length > 0 && <div className="review-carousel-controls">
+            <button type="button" aria-label="Previous review" onClick={() => moveReview(-1)} disabled={reviews.length < 2}><ArrowLeft size={17} /></button>
+            <div className="review-carousel-dots" aria-label="Choose review">
+              {reviews.map((review, index) => <button key={review.id} type="button" aria-label={'Show review ' + (index + 1)} aria-current={index === activeReview ? 'true' : undefined} className={index === activeReview ? 'active' : ''} onClick={() => setActiveReview(index)} />)}
+            </div>
+            <button type="button" aria-label="Next review" onClick={() => moveReview(1)} disabled={reviews.length < 2}><ArrowRight size={17} /></button>
+          </div>}
+          {!loading && reviews.length === 0 && <div className="review-carousel-controls review-empty-controls"><span>Be the first to share your experience</span></div>}
         </div>
+
+        <div className="review-form-toggle-wrap">
+          <button type="button" className="review-form-toggle" onClick={() => { setFormOpen(open => !open); setFeedback('') }} aria-expanded={formOpen}>
+            {formOpen ? 'Close review form' : 'Write a review'} {formOpen ? <X size={15} /> : <ArrowUpRight size={15} />}
+          </button>
+        </div>
+
+        <AnimatePresence>
+          {formOpen && <motion.div className="review-form-panel"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0, y: 12 }}
+            animate={{ opacity: 1, height: 'auto', y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0, y: 8 }}
+            transition={{ duration: .3 }}>
+            <form className="review-form" onSubmit={handleSubmit}>
+              <div className="form-heading"><span>Share your experience</span><span className="form-required">* Required</span></div>
+              <p className="review-form-copy">Your review is checked before it appears publicly.</p>
+              <div className="review-form-grid">
+                <label>Your name<input name="name" required minLength="2" maxLength="80" placeholder="Your name" /></label>
+                <label>Email <small>(optional, never shown publicly)</small><input name="email" type="email" maxLength="254" placeholder="you@example.com" /></label>
+              </div>
+              <div className="rating-picker"><span>Your rating</span><div role="group" aria-label="Choose a rating">{[1, 2, 3, 4, 5].map(n => <button key={n} type="button" className={n <= rating ? 'selected' : ''} aria-label={n + ' stars'} onClick={() => setRating(n)}><Star size={22} fill={n <= rating ? 'currentColor' : 'none'} /></button>)}</div></div>
+              <label>Your review<textarea name="message" required minLength="20" maxLength="1200" rows="4" placeholder="Tell visitors about your experience…" /></label>
+              <label className="review-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex="-1" autoComplete="off" /></label>
+              <button className="button button-primary form-submit" type="submit" disabled={sending}>{sending ? 'Submitting…' : 'Submit review'} <ArrowUpRight size={15} /></button>
+              {feedback && <p className="form-feedback" role="status">{feedback}</p>}
+            </form>
+          </motion.div>}
+        </AnimatePresence>
+        {!formOpen && feedback && <p className="form-feedback review-global-feedback" role="status">{feedback}</p>}
       </div>
     </section>
   )
