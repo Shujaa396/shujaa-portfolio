@@ -23,12 +23,12 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: 'easeOut' }}
         >
-          <div className="availability"><span className="availability-dot" /> Project inquiries welcome</div>
+          <div className="availability"><span className="availability-dot" /> Available for website and web-app projects</div>
           <p className="eyebrow">FULL-STACK WEB DEVELOPER <span className="eyebrow-rule" /></p>
-          <h1>Building digital experiences that <span className="text-gradient">make an impact.</span></h1>
+          <h1>Websites and business tools <span className="text-gradient">built to work.</span></h1>
           <p className="hero-intro">
-            I&apos;m Shujaa Hussain, a Full-Stack Web Developer. I build modern,
-            responsive and user-focused digital experiences for businesses.
+            I&apos;m Shujaa Hussain, a Full-Stack Developer building responsive websites,
+            business dashboards and backend integrations for growing businesses.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">Explore my work <ArrowRight size={17} /></a>
