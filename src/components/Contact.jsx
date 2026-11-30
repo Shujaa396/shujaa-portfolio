@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, MapPin, Send } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 
 const contactEmail = 'webshujaa396@gmail.com'
-const API = 'https://shujaa-portfolio.hatchable.site/api'
+const API = '/api'
 
 function Contact() {
   const [feedback, setFeedback] = useState('')
