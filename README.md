@@ -1,30 +1,93 @@
 # Shujaa Hussain — Developer Portfolio
 
-A responsive personal portfolio built with React, Vite, JavaScript, and CSS. It presents Shujaa's skills, projects, services, and contact details.
+A responsive, light-themed developer portfolio built with **React, Vite, and JavaScript**. It showcases selected projects, industry-specific website demos, technical skills, services, client reviews, and a contact form.
 
-## Requirements
+## Live links
 
-- Node.js 20.19+ or 22.12+
-- npm
+- **Portfolio:** https://shujaa-portfolio.vercel.app/
+- **GitHub:** https://github.com/Shujaa396
+- **LinkedIn:** https://linkedin.com/in/syed-shujaa-hussain-69113b289
+- **Email:** webshujaa396@gmail.com
+
+## Features
+
+- Responsive portfolio with a warm light palette, navy typography, and teal accents.
+- Project showcase and interactive demo websites:
+  - Cleaning services
+  - Clinic / healthcare
+  - Real estate
+  - Restaurant
+  - Salon / beauty
+- Contact enquiry form with server-side validation.
+- Visitor review submission and public display of approved reviews.
+- Animated sections and responsive navigation.
+- Deployed on Vercel with GitHub-connected deployments.
+
+## Tech stack
+
+- React 19
+- Vite
+- JavaScript (ES modules)
+- CSS
+- Framer Motion
+- Lucide React and React Icons
+- Vercel Functions
+- Firebase Admin SDK and Cloud Firestore (server-side API)
 
 ## Run locally
 
-```sh
+Requirements: Node.js 20+ and npm.
+
+```bash
 npm install
 npm run dev
 ```
 
-Vite prints the local URL after the development server starts.
+Vite prints the local development URL in the terminal.
 
-## Verify and build
+## Check and build
 
-```sh
+```bash
 npm run lint
 npm run build
 ```
 
-The production-ready files are written to `dist/`.
+The production build is generated in `dist/`.
 
-## Contact form
+## Backend configuration
 
-The contact form validates its fields and opens a prefilled email in the visitor's default email application. It does not submit to a backend. Visitors can also email [web.shujaa396@gmail.com](mailto:web.shujaa396@gmail.com) directly.
+The contact and review forms use same-origin Vercel API routes:
+
+- `POST /api/enquiries` — validates and stores contact enquiries.
+- `GET /api/reviews` — returns approved public reviews and rating statistics.
+- `POST /api/reviews` — validates and stores new reviews as pending approval.
+
+The API uses Firebase Admin and Cloud Firestore. Configure these variables in the Vercel project for **Production, Preview, and Development**:
+
+| Variable | Purpose |
+| --- | --- |
+| `FIREBASE_PROJECT_ID` | Firebase project ID |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | Full Firebase Admin service-account JSON; store as a sensitive/encrypted variable |
+
+Never commit service-account JSON, private keys, or other credentials to GitHub. Redeploy after changing environment variables. New reviews are pending until approved by the site owner in Firebase/Firestore.
+
+## Project structure
+
+```text
+src/
+  components/   # Portfolio sections and forms
+  assets/       # Images and other frontend assets
+  App.jsx       # Main page composition
+  light-theme.css
+api/
+  enquiries.js  # Contact form API
+  reviews.js    # Review API
+lib/
+  firebaseAdmin.js
+public/
+  demos/        # Standalone industry demo websites
+```
+
+## Contact
+
+For website development, frontend/backend work, or project enquiries, email **webshujaa396@gmail.com**.
