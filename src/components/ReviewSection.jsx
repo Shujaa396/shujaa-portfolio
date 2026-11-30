@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Star } from 'lucide-react'
 
-const API = 'https://shujaa-portfolio.hatchable.site/api'
+const API = '/api'
 
 function ReviewSection() {
   const [reviews, setReviews] = useState([])
