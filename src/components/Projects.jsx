@@ -5,35 +5,35 @@ import { FaGithub } from 'react-icons/fa6'
 const projects = [
   {
     number: '01',
-    title: 'Shopping Cart Management System',
-    description: 'A C++ project focused on managing a shopping cart and its items, with an emphasis on object-oriented structure and file-based data handling.',
-    tags: ['C++', 'OOP', 'File handling'],
+    title: 'Black X Original — E-Commerce Store',
+    description: 'A full-stack fashion e-commerce project with a storefront, product and order APIs, an admin dashboard, and a MySQL-backed backend.',
+    tags: ['Node.js', 'Express.js', 'MySQL', 'JavaScript'],
     type: 'cart',
     icon: ShoppingBag,
-    link: 'https://github.com/Shujaa396',
-    linkLabel: 'View on GitHub',
+    link: 'https://github.com/Shujaa396/Web-Engineering-Project',
+    linkLabel: 'View source on GitHub',
     github: true,
   },
   {
     number: '02',
-    title: 'Smart Traffic System',
-    description: 'A traffic-system concept exploring how core data structures can represent road connections and help organize traffic-related logic.',
-    tags: ['C++', 'Data structures', 'Queues · Graphs · Arrays'],
+    title: 'InventoryHub — Inventory Management',
+    description: 'An inventory management project with an Express.js backend, frontend integration, structured JSON APIs, and a responsive interface.',
+    tags: ['Node.js', 'Express.js', 'REST APIs', 'JavaScript'],
     type: 'traffic',
     icon: Waypoints,
-    link: 'https://github.com/Shujaa396',
-    linkLabel: 'View on GitHub',
+    link: 'https://github.com/Shujaa396/inventory-management-system',
+    linkLabel: 'View source on GitHub',
     github: true,
   },
   {
     number: '03',
-    title: 'Phone Power Monitor',
-    description: 'An Android battery-monitoring concept built with Flutter and Dart, exploring useful ways to surface device power information.',
-    tags: ['Flutter', 'Dart', 'Android concept'],
+    title: 'BatteryGuard — Phone Battery Monitor',
+    description: 'A Flutter Android app concept for monitoring battery level, battery-side power, and device-reported battery health information.',
+    tags: ['Flutter', 'Dart', 'Android'],
     type: 'power',
     icon: BatteryCharging,
-    link: 'https://github.com/Shujaa396',
-    linkLabel: 'View on GitHub',
+    link: 'https://github.com/Shujaa396/BatteryGuard',
+    linkLabel: 'View source on GitHub',
     github: true,
   },
   {
@@ -44,7 +44,7 @@ const projects = [
     type: 'facilities',
     icon: Building2,
     link: 'https://brightline.hatchable.site',
-    linkLabel: 'View Live Demo',
+    linkLabel: 'View live demo',
     github: false,
   },
 ]
@@ -124,7 +124,7 @@ function Projects() {
             More on GitHub <ArrowUpRight size={16} />
           </a>
         </div>
-        <p className="projects-intro">A few projects that reflect what I&apos;ve been learning and building.</p>
+        <p className="projects-intro">Selected projects across full-stack web development, APIs and Android app development.</p>
         <div className="projects-grid">
           {projects.map((project, index) => {
             const Icon = project.icon
@@ -153,7 +153,7 @@ function Projects() {
             )
           })}
         </div>
-        <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, created as a live portfolio demo.</p>
+        <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, created as a live portfolio demo. Other projects link directly to their source repositories.</p>
       </div>
     </section>
   )
