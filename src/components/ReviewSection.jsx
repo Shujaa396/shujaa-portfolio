@@ -104,6 +104,10 @@ function ReviewSection() {
 
         <div className="review-carousel" aria-label="Client review carousel">
           <div className="review-carousel-stage">
+            {reviews.length === 0 && !loading && <>
+              <div className="review-side-wrap review-side-left review-preview-wrap"><div className="review-card-3d review-side-card review-preview-card"><span className="review-preview-label">CARD PREVIEW</span><div className="review-card-stars">★★★★★</div><p>Your experience can help future clients feel confident choosing to work together.</p><div className="review-preview-author"><span className="review-avatar">Y</span><span><b>YOUR NAME</b><small>Genuine client feedback</small></span></div></div></div>
+              <div className="review-side-wrap review-side-right review-preview-wrap"><div className="review-card-3d review-side-card review-preview-card"><span className="review-preview-label">CARD PREVIEW</span><div className="review-card-stars">★★★★★</div><p>Approved feedback will be showcased here in this space once a client shares it.</p><div className="review-preview-author"><span className="review-avatar">Y</span><span><b>YOUR NAME</b><small>Genuine client feedback</small></span></div></div></div>
+            </>}
             {previous && <div className="review-side-wrap review-side-left"><ReviewCard review={previous} side /></div>}
             {next && <div className="review-side-wrap review-side-right"><ReviewCard review={next} side /></div>}
             <div className="review-center-wrap" aria-live="polite">
@@ -118,9 +122,9 @@ function ReviewSection() {
                   </motion.div>
                 </AnimatePresence> :
                 <div className="review-empty">
-                  <span className="review-empty-stars">★★★★★</span>
-                  <b>Your feedback could be featured here.</b>
-                  <span>Approved reviews from genuine clients will appear in this carousel.</span>
+                  <span className="review-empty-stars">✦</span>
+                  <b>Your reviews will appear here.</b>
+                  <span>These are design previews only—not client testimonials. Genuine reviews appear here after approval.</span>
                 </div>}
             </div>
           </div>
