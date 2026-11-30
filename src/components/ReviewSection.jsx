@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Star } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star } from 'lucide-react'
 
 const API = '/api'
 
@@ -10,6 +11,9 @@ function ReviewSection() {
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
   const [feedback, setFeedback] = useState('')
+  const [activeReview, setActiveReview] = useState(0)
+  const reduceMotion = useReducedMotion()
+  const goToReview = direction => setActiveReview(index => (index + direction + reviews.length) % reviews.length)
 
   async function loadReviews() {
     try {
@@ -74,17 +78,28 @@ function ReviewSection() {
           </div>
         </div>
         <div className="reviews-layout">
-          <div className="review-list">
-            {loading && <p className="review-empty">Loading reviews…</p>}
-            {!loading && reviews.length === 0 && <div className="review-empty"><Star size={22} /><b>Be the first to leave feedback.</b><span>Only genuine visitor reviews approved by the site owner are displayed here.</span></div>}
-            {reviews.map(review => (
-              <article className="review-card" key={review.id}>
-                <div className="review-card-stars">{[1, 2, 3, 4, 5].map(n => <Star key={n} size={13} fill={n <= review.rating ? 'currentColor' : 'none'} />)}</div>
-                <p>{review.message}</p>
-                <div className="review-author"><b>{review.display_name}</b><span>{new Date(review.created_at).toLocaleDateString()}</span></div>
-                {review.owner_reply && <div className="owner-reply"><b>Reply from Shujaa</b><p>{review.owner_reply}</p></div>}
-              </article>
-            ))}
+          <div className="review-showcase">
+            <div className="review-showcase-top"><span><i /> REAL CLIENT EXPERIENCES</span><span>{reviews.length ? `${String(activeReview + 1).padStart(2, '0')} / ${String(reviews.length).padStart(2, '0')}` : 'YOUR FEEDBACK'}</span></div>
+            {loading && <div className="review-empty">Loading approved reviews…</div>}
+            {!loading && reviews.length === 0 && <div className="review-empty"><Star size={22} /><b>Your feedback could be featured here.</b><span>Reviews from genuine clients and visitors appear here after they have been approved.</span></div>}
+            {reviews.length > 0 && <div className="review-stage" aria-live="polite">
+              <div className="review-card-shadow review-card-shadow-back" />
+              <div className="review-card-shadow review-card-shadow-front" />
+              <AnimatePresence mode="wait">
+                <motion.article key={reviews[activeReview]?.id} className="review-card review-card-3d"
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, rotateY: 13, rotateX: 5, scale: .96 }}
+                  animate={{ opacity: 1, y: 0, rotateY: 0, rotateX: 0, scale: 1 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -16, rotateY: -10, scale: .97 }}
+                  transition={{ duration: reduceMotion ? .15 : .55, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={reduceMotion ? {} : { y: -7, rotateX: 2, rotateY: -2 }}>
+                  <div className="review-card-topline"><span className="review-quote-icon"><Quote size={20} /></span><span className="review-card-stars">{[1, 2, 3, 4, 5].map(n => <Star key={n} size={14} fill={n <= reviews[activeReview].rating ? 'currentColor' : 'none'} />)}</span></div>
+                  <p>{reviews[activeReview].message}</p>
+                  <div className="review-author"><div className="review-avatar">{(reviews[activeReview].display_name || 'C').trim().charAt(0).toUpperCase()}</div><div><b>{reviews[activeReview].display_name}</b><span>{new Date(reviews[activeReview].created_at).toLocaleDateString()}</span></div><span className="review-approved">APPROVED</span></div>
+                  {reviews[activeReview].owner_reply && <div className="owner-reply"><b>Reply from Shujaa</b><p>{reviews[activeReview].owner_reply}</p></div>}
+                </motion.article>
+              </AnimatePresence>
+            </div>}
+            {reviews.length > 1 && <div className="review-carousel-controls"><span>Swipe through the feedback</span><div><button type="button" aria-label="Previous review" onClick={() => goToReview(-1)}><ArrowLeft size={16} /></button><button type="button" aria-label="Next review" onClick={() => goToReview(1)}><ArrowRight size={16} /></button></div></div>}
           </div>
           <form className="review-form" onSubmit={handleSubmit}>
             <div className="form-heading"><span>Share your experience</span><span className="form-required">* Required fields</span></div>
