@@ -12,6 +12,7 @@ import Footer from './components/Footer.jsx'
 import './App.css'
 import './components/PortfolioExtras.css'
 import './light-theme.css'
+import './apple-motion.css'
 
 function App() {
   return (
