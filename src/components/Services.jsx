@@ -5,6 +5,7 @@ const services = [
   { title: 'Business website development', description: 'A polished web presence that introduces your business and makes key information easy to find.', icon: PanelsTopLeft },
   { title: 'Responsive website design', description: 'Thoughtful layouts that adapt smoothly across desktop, tablet and mobile screens.', icon: MonitorSmartphone },
   { title: 'Landing page development', description: 'Focused, well-structured pages designed to explain an offer and guide visitors to act.', icon: LayoutTemplate },
+  { title: 'Backend and Firebase integration', description: 'Practical APIs, authentication and database integrations for business workflows.', icon: Code2 },
   { title: 'React frontend development', description: 'Reusable, interactive frontend experiences built with modern React patterns.', icon: Code2 },
   { title: 'Website maintenance', description: 'Ongoing updates and refinements to help keep your website clear, current and reliable.', icon: Wrench },
 ]
