@@ -11,6 +11,7 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import './App.css'
 import './components/PortfolioExtras.css'
+import './light-theme.css'
 
 function App() {
   return (
