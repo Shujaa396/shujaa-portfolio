@@ -35,3 +35,4 @@ function App() {
 }
 
 export default App
+import './portfolio-polish.css'
