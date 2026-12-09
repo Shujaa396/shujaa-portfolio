@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useTransform, useScroll } from 'framer-motion'
 import { ArrowUpRight, ShoppingBag, Boxes, Smartphone, Building2 } from 'lucide-react'
 import './LaptopShowcase.css'
 
@@ -32,12 +32,27 @@ function LaptopShowcase() {
   const laptopY = useTransform(scrollYProgress,[0,.35,.75,1],[90,0,-12,-25])
   const scale = useTransform(scrollYProgress,[0,.35,.8,1],[.78,1,1,1.02])
   const introOpacity = useTransform(scrollYProgress,[0,.12,.26],[1,1,0])
-  // Derive the active project directly from the section's scroll progress.
-  // Using the source scroll value keeps the carousel reversible in both directions.
-  useMotionValueEvent(scrollYProgress,'change',v=>{
-    const next = Math.max(0,Math.min(3,Math.floor(v * 4)))
-    setActive(current => current === next ? current : next)
-  })
+
+  // Use the real document scroll position for project selection. This avoids
+  // stale motion-value callbacks and updates in both scroll directions.
+  useEffect(() => {
+    const updateProject = () => {
+      const section = sectionRef.current
+      if (!section) return
+      const rect = section.getBoundingClientRect()
+      const scrollableDistance = Math.max(1, rect.height - window.innerHeight)
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollableDistance))
+      const next = Math.min(3, Math.floor(progress * 4))
+      setActive(current => current === next ? current : next)
+    }
+    updateProject()
+    window.addEventListener('scroll', updateProject, { passive:true })
+    window.addEventListener('resize', updateProject)
+    return () => {
+      window.removeEventListener('scroll', updateProject)
+      window.removeEventListener('resize', updateProject)
+    }
+  }, [])
   const current = projects[active]
 
   return <section className="laptop-showcase" id="interactive-work" ref={sectionRef}>
