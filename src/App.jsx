@@ -3,7 +3,6 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
-import LaptopShowcase from './components/LaptopShowcase.jsx'
 import Projects from './components/Projects.jsx'
 import DemoShowcase from './components/DemoShowcase.jsx'
 import ReviewSection from './components/ReviewSection.jsx'
@@ -15,7 +14,6 @@ import './components/PortfolioExtras.css'
 import './light-theme.css'
 import './apple-motion.css'
 import './full-site-3d.css'
-import './components/LaptopShowcase.css'
 import './portfolio-polish.css'
 
 function App() {
@@ -26,7 +24,6 @@ function App() {
         <Hero />
         <About />
         <Skills />
-        <LaptopShowcase />
         <Projects />
         <DemoShowcase />
         <ReviewSection />
