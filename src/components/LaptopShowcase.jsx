@@ -32,8 +32,12 @@ function LaptopShowcase() {
   const laptopY = useTransform(scrollYProgress,[0,.35,.75,1],[90,0,-12,-25])
   const scale = useTransform(scrollYProgress,[0,.35,.8,1],[.78,1,1,1.02])
   const introOpacity = useTransform(scrollYProgress,[0,.12,.26],[1,1,0])
-  const progress = useTransform(scrollYProgress,[.35,1],[0,3])
-  useMotionValueEvent(progress,'change',v=>setActive(Math.max(0,Math.min(3,Math.round(v)))))
+  // Derive the active project directly from the section's scroll progress.
+  // Using the source scroll value keeps the carousel reversible in both directions.
+  useMotionValueEvent(scrollYProgress,'change',v=>{
+    const next = Math.max(0,Math.min(3,Math.floor(v * 4)))
+    setActive(current => current === next ? current : next)
+  })
   const current = projects[active]
 
   return <section className="laptop-showcase" id="interactive-work" ref={sectionRef}>
