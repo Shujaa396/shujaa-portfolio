@@ -6,7 +6,7 @@ const projects = [
   {
     number: '01',
     title: 'Black X Original — E-Commerce Store',
-    description: 'A full-stack fashion e-commerce project with a storefront, product and order APIs, an admin dashboard, and a MySQL-backed backend.',
+    description: 'A full-stack fashion storefront with product and order APIs, an admin dashboard and a MySQL-backed application layer.',
     tags: ['Node.js', 'Express.js', 'MySQL', 'JavaScript'],
     type: 'cart',
     icon: ShoppingBag,
@@ -17,7 +17,7 @@ const projects = [
   {
     number: '02',
     title: 'InventoryHub — Inventory Management',
-    description: 'An inventory management project with an Express.js backend, frontend integration, structured JSON APIs, and a responsive interface.',
+    description: 'A business inventory application concept with an Express.js backend, structured REST APIs and a responsive management interface.',
     tags: ['Node.js', 'Express.js', 'REST APIs', 'JavaScript'],
     type: 'traffic',
     icon: Waypoints,
@@ -27,8 +27,8 @@ const projects = [
   },
   {
     number: '03',
-    title: 'BatteryGuard — Phone Battery Monitor',
-    description: 'A Flutter Android app concept for monitoring battery level, battery-side power, and device-reported battery health information.',
+    title: 'BatteryGuard — Android App',
+    description: 'A Flutter Android app concept exploring battery-level monitoring and device-reported power information.',
     tags: ['Flutter', 'Dart', 'Android'],
     type: 'power',
     icon: BatteryCharging,
@@ -38,8 +38,8 @@ const projects = [
   },
   {
     number: '04',
-    title: 'Brightline Facilities',
-    description: 'A responsive commercial cleaning and facilities website concept featuring service sections, industry information, and an enquiry form with email notifications.',
+    title: 'Brightline Facilities — Website Concept',
+    description: 'A responsive commercial cleaning website concept with service information, industry messaging and a quote-enquiry journey.',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive design'],
     type: 'facilities',
     icon: Building2,
@@ -51,7 +51,7 @@ const projects = [
 
 function ProjectVisual({ type, Icon }) {
   return (
-    <div className={`project-visual project-visual-${type}`} aria-hidden="true">
+    <div className={'project-visual project-visual-' + type} aria-hidden="true">
       <div className="visual-grain" />
       {type === 'cart' && (
         <>
@@ -118,13 +118,13 @@ function Projects() {
         <div className="section-heading section-heading-row">
           <div>
             <p className="eyebrow">SELECTED WORK <span className="eyebrow-rule" /></p>
-            <h2>Ideas made <span className="text-gradient">practical.</span></h2>
+            <h2>Built with purpose. <span className="text-gradient">Made to be useful.</span></h2>
           </div>
           <a className="text-link" href="https://github.com/Shujaa396" target="_blank" rel="noreferrer">
             More on GitHub <ArrowUpRight size={16} />
           </a>
         </div>
-        <p className="projects-intro">Selected projects across full-stack web development, APIs and Android app development.</p>
+        <p className="projects-intro">A selection of web, backend and mobile projects. Each card links to its source or live concept so you can explore the implementation.</p>
         <div className="projects-grid">
           {projects.map((project, index) => {
             const Icon = project.icon
@@ -135,7 +135,7 @@ function Projects() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
-                transition={{ duration: 0.48, delay: index * 0.09 }}
+                transition={{ duration: 0.48, delay: index * 0.07 }}
                 whileHover={{ y: -5 }}
               >
                 <ProjectVisual type={project.type} Icon={Icon} />
@@ -153,7 +153,7 @@ function Projects() {
             )
           })}
         </div>
-        <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, created as a live portfolio demo. Other projects link directly to their source repositories.</p>
+        <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, not a commissioned client project. Other projects link directly to their source repositories.</p>
       </div>
     </section>
   )
