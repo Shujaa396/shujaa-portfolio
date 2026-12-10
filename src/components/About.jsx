@@ -7,7 +7,7 @@ function About() {
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">A LITTLE ABOUT ME <span className="eyebrow-rule" /></p>
-          <h2>Curiosity meets <span className="text-gradient">craft.</span></h2>
+          <h2>From first idea to <span className="text-gradient">working product.</span></h2>
         </div>
         <div className="about-grid">
           <motion.div
@@ -23,15 +23,15 @@ function About() {
               <div className="orbit orbit-outer"><div className="orbit-dot" /></div>
               <div className="orbit orbit-inner"><div className="orbit-dot" /></div>
               <div className="orbit-core"><Braces size={30} /></div>
-              <div className="orbit-label label-idea"><Lightbulb size={15} /> Idea</div>
+              <div className="orbit-label label-idea"><Lightbulb size={15} /> Understand</div>
               <div className="orbit-label label-build"><Blocks size={15} /> Build</div>
-              <div className="orbit-label label-refine"><MonitorSmartphone size={15} /> Refine</div>
+              <div className="orbit-label label-refine"><MonitorSmartphone size={15} /> Improve</div>
               <div className="about-card-bottom">
-                <span>Learn. Build. Improve.</span>
+                <span>Understand. Build. Refine.</span>
                 <ArrowDownRight size={18} />
               </div>
             </div>
-            <span className="art-caption">Thoughtful digital craft, from first idea to final detail.</span>
+            <span className="art-caption">Practical engineering with care for the details.</span>
           </motion.div>
           <motion.div
             className="about-copy"
@@ -40,19 +40,20 @@ function About() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, delay: 0.08 }}
           >
-            <p className="about-lead">I enjoy turning ideas into useful, clear and well-crafted digital products.</p>
+            <p className="about-lead">I work across the frontend and backend to turn business requirements into useful digital products.</p>
             <p>
-              I&apos;m Shujaa, a developer based in Pakistan with an interest in building
-              for the web and mobile. I like exploring how thoughtful design and
-              reliable code can make everyday experiences easier to use.
+              I&apos;m Shujaa Hussain, a full-stack web developer based in Pakistan and
+              available for remote collaboration. I build responsive websites,
+              interactive web applications and admin dashboards with a focus on
+              clarity, usability and maintainable code.
             </p>
             <p>
-              My approach starts with understanding the problem, then breaking it
-              into manageable steps. I focus on responsive interfaces, readable
-              implementation and the small details that make a product feel complete.
-              I&apos;m always learning and looking for ways to make my work better.
+              My toolkit includes React and JavaScript on the frontend, Node.js,
+              Express and REST APIs on the backend, plus Firebase, SQL and MongoDB
+              for data-driven features. I like understanding the workflow first,
+              then choosing a straightforward solution that fits the actual need.
             </p>
-            <div className="about-location"><span className="location-pin" /> Based in Pakistan <span className="about-divider" /> Open to meaningful projects</div>
+            <div className="about-location"><span className="location-pin" /> Based in Pakistan <span className="about-divider" /> Remote collaboration welcome</div>
           </motion.div>
         </div>
       </div>
