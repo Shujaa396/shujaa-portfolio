@@ -47,18 +47,18 @@ function Contact() {
           <div className="contact-banner-glow" />
           <div className="contact-banner-copy">
             <p className="eyebrow">HAVE A PROJECT IN MIND? <span className="eyebrow-rule" /></p>
-            <h2>Let&apos;s make something <span className="text-gradient">meaningful.</span></h2>
-            <p>Have an idea, a question or a project to discuss? I&apos;d be glad to hear from you.</p>
+            <h2>Make your next website <span className="text-gradient">work harder.</span></h2>
+            <p>Tell me what your business needs. We can discuss the right website, web application or improvement—without a long sales process.</p>
           </div>
-          <a className="button button-primary contact-banner-button" href={'mailto:' + contactEmail + '?subject=' + encodeURIComponent('Project inquiry')}>
-            Start a conversation <ArrowUpRight size={17} />
+          <a className="button button-primary contact-banner-button" href={'mailto:' + contactEmail + '?subject=' + encodeURIComponent('Business website or web app enquiry')}>
+            Discuss your project <ArrowUpRight size={17} />
           </a>
         </div>
         <div className="contact-grid">
           <motion.div className="contact-details" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
             <p className="eyebrow">GET IN TOUCH <span className="eyebrow-rule" /></p>
-            <h3>Let&apos;s talk about what you&apos;re building.</h3>
-            <p className="contact-details-copy">Send a project enquiry through the form or reach out directly.</p>
+            <h3>Tell me what you want to improve.</h3>
+            <p className="contact-details-copy">Share a little about your business and what you need. I&apos;ll review the brief and respond with a practical next step.</p>
             <a className="contact-detail" href={'mailto:' + contactEmail}>
               <span className="detail-icon"><Mail size={18} /></span>
               <span><small>Email me</small><b>{contactEmail}</b></span>
@@ -66,7 +66,7 @@ function Contact() {
             </a>
             <div className="contact-detail contact-location">
               <span className="detail-icon"><MapPin size={18} /></span>
-              <span><small>Location</small><b>Pakistan</b></span>
+              <span><small>Location</small><b>Pakistan · Remote projects</b></span>
             </div>
             <div className="contact-social-links">
               <a href="https://github.com/Shujaa396" target="_blank" rel="noreferrer"><FaGithub size={17} /> GitHub</a>
@@ -74,7 +74,7 @@ function Contact() {
             </div>
           </motion.div>
           <motion.form className="contact-form" onSubmit={handleSubmit} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: 0.08 }}>
-            <div className="form-heading"><span>Send a project enquiry</span><span className="form-required">* Required fields</span></div>
+            <div className="form-heading"><span>Tell me about your project</span><span className="form-required">* Required fields</span></div>
             <p className="form-disclaimer">Your message is securely saved to the website inbox. Your email address is only visible to the site owner.</p>
             <div className="form-row">
               <label>Name <span>*</span><input type="text" name="name" autoComplete="name" placeholder="Your name" required maxLength="100" /></label>
@@ -83,13 +83,13 @@ function Contact() {
             <label>Business type
               <select name="businessType" defaultValue="">
                 <option value="">Choose an industry (optional)</option>
-                <option>Healthcare / Dental</option><option>Restaurant / Café</option><option>Cleaning / Facilities</option><option>Real Estate</option><option>Salon / Beauty</option><option>Other</option>
+                <option>Recruitment / Staffing</option><option>Healthcare / Dental</option><option>Restaurant / Café</option><option>Cleaning / Facilities</option><option>Real Estate</option><option>Salon / Beauty</option><option>Other</option>
               </select>
             </label>
-            <label>Subject <span>*</span><input type="text" name="subject" placeholder="What is this about?" required maxLength="150" /></label>
-            <label>Message <span>*</span><textarea name="message" rows="5" placeholder="Tell me a little about your project..." required minLength="20" maxLength="3000" /></label>
+            <label>Subject <span>*</span><input type="text" name="subject" placeholder="What would you like to improve?" required maxLength="150" /></label>
+            <label>Message <span>*</span><textarea name="message" rows="5" placeholder="Tell me a little about your business and project..." required minLength="20" maxLength="3000" /></label>
             <label className="review-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex="-1" autoComplete="off" /></label>
-            <button type="submit" className="button button-primary form-submit" disabled={sending}>{sending ? 'Sending…' : 'Send message'} <Send size={16} /></button>
+            <button type="submit" className="button button-primary form-submit" disabled={sending}>{sending ? 'Sending…' : 'Send project enquiry'} <Send size={16} /></button>
             {feedback && <p className="form-feedback" role="status">{feedback}</p>}
           </motion.form>
         </div>
