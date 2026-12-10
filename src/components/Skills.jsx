@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion'
-import { Braces, Code2, Smartphone } from 'lucide-react'
+import { Braces, Code2, Database, Server, Smartphone } from 'lucide-react'
 
 const groups = [
-  { title: 'Frontend', description: 'Crafting clean, responsive interfaces for the web.', icon: Code2, skills: ['HTML', 'CSS', 'JavaScript', 'React'] },
-  { title: 'Programming', description: 'Building a strong foundation in programming concepts.', icon: Braces, skills: ['C++', 'Dart'] },
-  { title: 'Mobile development', description: 'Exploring cross-platform apps and mobile experiences.', icon: Smartphone, skills: ['Flutter'] },
+  { title: 'Frontend development', description: 'Responsive interfaces and clear, accessible user journeys.', icon: Code2, skills: ['HTML', 'CSS', 'JavaScript', 'React'] },
+  { title: 'Backend development', description: 'Application logic, integrations and structured APIs.', icon: Server, skills: ['Node.js', 'Express.js', 'REST APIs'] },
+  { title: 'Databases & cloud', description: 'Data-driven features and practical backend services.', icon: Database, skills: ['Firebase', 'Firestore', 'SQL', 'MongoDB'] },
+  { title: 'Programming & mobile', description: 'Programming fundamentals and cross-platform app development.', icon: Braces, skills: ['C++', 'Dart', 'Flutter'] },
 ]
 
 function Skills() {
@@ -14,9 +15,9 @@ function Skills() {
         <div className="section-heading section-heading-row">
           <div>
             <p className="eyebrow">TOOLS OF THE TRADE <span className="eyebrow-rule" /></p>
-            <h2>Skills &amp; <span className="text-gradient">technologies.</span></h2>
+            <h2>Full-stack skills, <span className="text-gradient">practical tools.</span></h2>
           </div>
-          <p className="section-aside">The technologies I use to explore ideas and bring thoughtful digital experiences to life.</p>
+          <p className="section-aside">The technologies I use to build complete web experiences—from the interface to the data behind it.</p>
         </div>
         <div className="skills-grid">
           {groups.map((group, index) => {
@@ -28,11 +29,11 @@ function Skills() {
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, delay: index * 0.09 }}
+                transition={{ duration: 0.45, delay: index * 0.07 }}
                 whileHover={{ y: -4 }}
               >
                 <div className="skill-card-head">
-                  <span className={`skill-icon skill-icon-${index}`}><Icon size={20} /></span>
+                  <span className={'skill-icon skill-icon-' + index}><Icon size={20} /></span>
                   <span className="skill-index">0{index + 1}</span>
                 </div>
                 <h3>{group.title}</h3>
