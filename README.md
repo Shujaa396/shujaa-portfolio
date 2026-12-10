@@ -13,6 +13,7 @@ A responsive, light-themed developer portfolio built with **React, Vite, and Jav
 
 - Responsive portfolio with a warm light palette, navy typography, and teal accents.
 - Project showcase and interactive demo websites:
+  - Recruitment / staffing
   - Cleaning services
   - Clinic / healthcare
   - Real estate
