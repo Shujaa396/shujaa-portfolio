@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Northline Talent is a fictional recruitment agency website concept by Shujaa Hussain.">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>Northline Talent | Recruitment Website Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#142c36;--muted:#61747a;--line:#e2e9e5;--paper:#f7f8f5;--white:#fff;--green:#176d58;--lime:#d8edb7;--soft:#edf3ec}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .notice{padding:9px 16px;text-align:center;background:#122f39;color:#dce9df;font-size:9px;font-weight:700;letter-spacing:1.8px}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{font:800 21px Manrope,sans-serif;letter-spacing:-1px}.brand span{color:var(--green)}nav{display:flex;gap:30px}nav a{font-size:12px;color:#63767b;font-weight:600}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:5px;padding:14px 19px;background:var(--green);color:white;font-size:11px;font-weight:700;transition:.2s}.nav-cta:hover,.button:hover{background:#0f5544;transform:translateY(-2px)}
+    .hero{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center;padding:58px 0 72px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:1.8px}.eyebrow:before{content:"";width:23px;height:2px;background:#7caa80}.hero h1{max-width:620px;margin:19px 0 20px;font:800 clamp(43px,5.5vw,70px)/1.02 Manrope,sans-serif;letter-spacing:-4px}.hero h1 em{font-style:normal;color:var(--green)}.hero-copy>p{max-width:500px;color:var(--muted);font-size:15px;line-height:1.85}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}.button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}.button.secondary:hover{background:#edf3ec}
+    .visual{position:relative;min-height:440px;border-radius:9px;background:#dce8df;overflow:hidden}.visual:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(13,48,49,.08),rgba(13,48,49,.38)),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85") center/cover}.visual-card{position:absolute;left:24px;bottom:24px;width:min(310px,calc(100% - 48px));padding:22px;border-radius:7px;background:rgba(255,255,255,.96);box-shadow:0 20px 55px #193a2a24}.visual-card small{color:var(--green);font-size:9px;font-weight:800;letter-spacing:1.3px}.visual-card h3{font:800 21px Manrope;margin:10px 0}.visual-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}.visual-badge{position:absolute;right:20px;top:20px;padding:12px 15px;border:1px solid #ffffff80;border-radius:5px;background:#ffffffdf;font-size:10px;font-weight:700}
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:7px;overflow:hidden}.trust div{padding:22px;background:white}.trust b{display:block;font:800 17px Manrope}.trust span{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+    section.content{padding:88px 0}.section-head{max-width:640px;margin-bottom:35px}.section-head h2{font:800 clamp(30px,4vw,43px)/1.12 Manrope;letter-spacing:-2px;margin:13px 0}.section-head p{color:var(--muted);font-size:13px;line-height:1.8}.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.sector{padding:25px;border:1px solid var(--line);border-radius:7px;background:white}.sector small{color:var(--green);font-size:9px;font-weight:800;letter-spacing:1.2px}.sector h3{font:700 18px Manrope;margin:14px 0 8px}.sector p{color:var(--muted);font-size:11px;line-height:1.75;margin:0}
+    .split{background:#eaf0e9}.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.split h2{font:800 39px/1.12 Manrope;letter-spacing:-1.8px;margin:12px 0}.split p{color:var(--muted);font-size:13px;line-height:1.85}.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}.step{padding:19px;background:white;border-radius:5px}.step b{display:block;color:var(--green);font-size:9px;letter-spacing:1px;margin-bottom:8px}.step span{font-size:12px;font-weight:700}
+    .cta{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:38px;margin:68px auto;background:#153943;color:white;border-radius:7px}.cta h2{font:800 30px Manrope;letter-spacing:-1px;margin:0 0 9px}.cta p{max-width:600px;color:#d1dfda;font-size:12px;line-height:1.75;margin:0}.cta .button{background:var(--lime);color:#19382f;white-space:nowrap}
+    footer{display:flex;justify-content:space-between;gap:16px;padding:22px 0;border-top:1px solid var(--line);color:#7c8b89;font-size:10px}.disclaimer{text-align:center;padding:0 16px 24px;color:#8a9793;font-size:9px}
+    @media(max-width:780px){.wrap{width:calc(100% - 34px)}nav{display:none}header{height:70px}.hero{grid-template-columns:1fr;gap:28px;padding:42px 0 48px}.hero h1{letter-spacing:-2.5px}.visual{min-height:340px}.trust{grid-template-columns:1fr}.trust div{padding:16px 19px}.sectors{grid-template-columns:1fr 1fr}.split-grid{grid-template-columns:1fr;gap:25px}.split h2{font-size:33px}.cta{display:block;padding:27px;margin:40px auto}.cta .button{margin-top:19px}.content{padding:60px 0!important}footer{flex-direction:column}}
+    @media(max-width:480px){.sectors{grid-template-columns:1fr}.hero h1{font-size:43px}.visual{min-height:300px}.actions .button{width:100%}.steps{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="notice">FICTIONAL RECRUITMENT AGENCY WEBSITE CONCEPT · PORTFOLIO DEMO</div>
+  <header class="wrap">
+    <a class="brand" href="#">NORTHLINE<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#specialisms">Specialisms</a><a href="#employers">For employers</a><a href="#candidates">For candidates</a></nav>
+    <a class="nav-cta" href="https://shujaa-portfolio.vercel.app/#contact">Discuss a website ↗</a>
+  </header>
+  <main>
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow">PEOPLE FIRST. PROGRESS ALWAYS.</div>
+        <h1>Good people make <em>great businesses.</em></h1>
+        <p>A specialist recruitment partner connecting ambitious organisations with people who move them forward. A clear, confident digital experience for employers and candidates alike.</p>
+        <div class="actions"><a class="button" href="#employers">I'm hiring ↗</a><a class="button secondary" href="#candidates">I'm looking for a role</a></div>
+      </div>
+      <div class="visual" role="img" aria-label="Colleagues collaborating in a bright office">
+        <div class="visual-badge">PEOPLE · PURPOSE · PROGRESS</div>
+        <div class="visual-card"><small>THE RIGHT CONNECTION</small><h3>Better matches start with a better conversation.</h3><p>Clear pathways help every visitor find the information and next step that matters to them.</p></div>
+      </div>
+    </section>
+    <div class="wrap trust" aria-label="What the concept prioritises">
+      <div><b>Employer-first clarity</b><span>Make it easy to brief a vacancy.</span></div>
+      <div><b>Candidate-friendly journeys</b><span>Help people explore opportunities.</span></div>
+      <div><b>Specialist expertise</b><span>Explain sectors and services clearly.</span></div>
+    </div>
+    <section class="wrap content" id="specialisms">
+      <div class="section-head"><div class="eyebrow">OUR SPECIALISMS</div><h2>People who understand your world.</h2><p>Dedicated sector pages help visitors understand where an agency works, the roles it supports and how to start a conversation.</p></div>
+      <div class="sectors">
+        <article class="sector"><small>01 / PROFESSIONAL</small><h3>Business & Finance</h3><p>Commercial, finance and business support roles for growing teams.</p></article>
+        <article class="sector"><small>02 / DIGITAL</small><h3>Technology</h3><p>Digital, product and technology talent across changing teams.</p></article>
+        <article class="sector"><small>03 / PEOPLE</small><h3>HR & Operations</h3><p>People, operations and business services professionals.</p></article>
+        <article class="sector"><small>04 / SPECIALIST</small><h3>Engineering</h3><p>Technical and engineering talent for specialist environments.</p></article>
+        <article class="sector"><small>05 / CREATIVE</small><h3>Marketing & Creative</h3><p>Creative, communications and marketing professionals.</p></article>
+        <article class="sector"><small>06 / FLEXIBLE</small><h3>Contract & Interim</h3><p>Flexible hiring pathways for project-based requirements.</p></article>
+      </div>
+    </section>
+    <section class="content split" id="employers">
+      <div class="wrap split-grid">
+        <div><div class="eyebrow">FOR EMPLOYERS</div><h2>A better brief. A clearer route to the right people.</h2><p>Give hiring teams a focused place to explain their requirements, understand the recruitment process and contact the right consultant.</p><a class="button" href="https://shujaa-portfolio.vercel.app/#contact">Talk about a vacancy ↗</a></div>
+        <div class="steps"><div class="step"><b>01 / SHARE</b><span>Tell us about the role</span></div><div class="step"><b>02 / ALIGN</b><span>Agree the hiring brief</span></div><div class="step"><b>03 / CONNECT</b><span>Meet relevant candidates</span></div><div class="step"><b>04 / MOVE</b><span>Make the next step count</span></div></div>
+      </div>
+    </section>
+    <section class="wrap content" id="candidates">
+      <div class="section-head"><div class="eyebrow">FOR CANDIDATES</div><h2>Your next move should feel like the right move.</h2><p>Clear candidate information, role categories and a simple contact route make it easier for people to explore opportunities and ask questions.</p><a class="button" href="https://shujaa-portfolio.vercel.app/#contact">Explore candidate support ↗</a></div>
+    </section>
+    <section class="wrap cta">
+      <div><h2>Make your next hire a good one.</h2><p>This fictional concept demonstrates how a recruitment business can present its specialisms, guide employers and candidates, and create clear enquiry routes.</p></div>
+      <a class="button" href="https://shujaa-portfolio.vercel.app/#contact">Build a website like this ↗</a>
+    </section>
+  </main>
+  <footer class="wrap"><span>Northline Talent · Fictional concept</span><span>Website concept by <a href="https://shujaa-portfolio.vercel.app/">Shujaa Hussain</a></span><span>© <span id="year"></span></span></footer>
+  <p class="disclaimer">Self-initiated portfolio demo. Northline Talent is not a real recruitment agency or client.</p>
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
+</html>
