@@ -4,6 +4,7 @@ import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
+import LaptopShowcase from './components/LaptopShowcase.jsx'
 import DemoShowcase from './components/DemoShowcase.jsx'
 import ReviewSection from './components/ReviewSection.jsx'
 import Services from './components/Services.jsx'
@@ -31,6 +32,7 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <LaptopShowcase />
         <DemoShowcase />
         <ReviewSection />
         <Services />
