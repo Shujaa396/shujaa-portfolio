@@ -9,6 +9,7 @@ import ReviewSection from './components/ReviewSection.jsx'
 import Services from './components/Services.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import MeetShujaa from './components/MeetShujaa.jsx'
 import './App.css'
 import './components/PortfolioExtras.css'
 import './light-theme.css'
@@ -17,6 +18,10 @@ import './full-site-3d.css'
 import './portfolio-polish.css'
 
 function App() {
+  const isMeetPage = window.location.pathname.replace(/\/+$/, '') === '/meet-shujaa'
+
+  if (isMeetPage) return <MeetShujaa />
+
   return (
     <MotionConfig reducedMotion="user">
       <Navbar />
