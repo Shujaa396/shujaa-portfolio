@@ -82,7 +82,7 @@ export default async function handler(req, res) {
   const body = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body) } catch { return {} } })() : (req.body || {})
   const incoming = Array.isArray(body.messages) ? body.messages.slice(-10) : []
   const messages = incoming
-    .filter(item => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string')
+    .filter(item => item && item.role === 'user' && typeof item.content === 'string')
     .map(item => ({ role: item.role, content: item.content.trim().slice(0, 1200) }))
     .filter(item => item.content)
 
