@@ -17,13 +17,14 @@ const projects = [
   {
     number: '02',
     title: 'InventoryHub — Inventory Management',
-    description: 'A business inventory application concept with an Express.js backend, structured REST APIs and a responsive management interface.',
-    tags: ['Node.js', 'Express.js', 'REST APIs', 'JavaScript'],
+    description: 'A live inventory management app with Supabase email authentication, PostgreSQL persistence, and database-enforced per-user data isolation using Row Level Security.',
+    tags: ['JavaScript', 'Supabase Auth', 'PostgreSQL', 'Row Level Security'],
     type: 'traffic',
     icon: Waypoints,
-    link: 'https://github.com/Shujaa396/inventory-management-system',
-    linkLabel: 'View source on GitHub',
-    github: true,
+    link: 'https://inventoryhub-di06v3lha-shujaa396s-projects.vercel.app',
+    linkLabel: 'Open live application',
+    sourceLink: 'https://github.com/Shujaa396/inventory-management-system',
+    github: false,
   },
   {
     number: '03',
@@ -148,6 +149,11 @@ function Projects() {
                     {project.github && <FaGithub size={16} />}
                     {project.linkLabel} <ArrowUpRight size={15} />
                   </a>
+                  {project.sourceLink && (
+                    <a className="project-link" href={project.sourceLink} target="_blank" rel="noopener noreferrer">
+                      <FaGithub size={16} /> View source on GitHub <ArrowUpRight size={15} />
+                    </a>
+                  )}
                 </div>
               </motion.article>
             )
