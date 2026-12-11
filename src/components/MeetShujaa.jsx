@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUpRight, Bot, Check, Github, Linkedin, LoaderCircle, MessageCircle, RotateCcw, Send, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Bot, Check, LoaderCircle, RotateCcw, Send, Sparkles } from 'lucide-react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import './MeetShujaa.css'
 
 const suggestions = [
@@ -90,8 +91,8 @@ function MeetShujaa() {
             <div><span>03</span><b>Remote collaboration</b></div>
           </div>
           <div className="meet-socials">
-            <a href="https://github.com/Shujaa396" target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={13} /></a>
-            <a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={13} /></a>
+            <a href="https://github.com/Shujaa396" target="_blank" rel="noreferrer"><FaGithub size={16} /> GitHub <ArrowUpRight size={13} /></a>
+            <a href="https://linkedin.com/in/syed-shujaa-hussain-69113b289" target="_blank" rel="noreferrer"><FaLinkedin size={16} /> LinkedIn <ArrowUpRight size={13} /></a>
           </div>
           <p className="meet-disclaimer">This assistant answers questions about Shujaa's public professional profile only.</p>
         </aside>
