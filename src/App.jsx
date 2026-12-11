@@ -10,6 +10,7 @@ import Services from './components/Services.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import MeetShujaa from './components/MeetShujaa.jsx'
+import FloatingMeetShujaa from './components/FloatingMeetShujaa.jsx'
 import './App.css'
 import './components/PortfolioExtras.css'
 import './light-theme.css'
@@ -36,6 +37,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <FloatingMeetShujaa />
     </MotionConfig>
   )
 }
