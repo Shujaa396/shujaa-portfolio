@@ -1,5 +1,5 @@
 const ANSWERS = [
-  { keys: ['about shujaa', 'who is shujaa', 'tell me about', 'profile', 'background'], text: "Syed Shujaa Hussain is a Pakistan-based Full-Stack Web Developer. He builds responsive websites and web applications across frontend interfaces, backend APIs, databases, and integrations. Portfolio: https://shujaa-portfolio.vercel.app/." },
+  { keys: ['who is shujaa', 'introduce shujaa', 'profile', 'background'], text: "Syed Shujaa Hussain is a Pakistan-based Full-Stack Web Developer. He builds responsive websites and web applications across frontend interfaces, backend APIs, databases, and integrations. Portfolio: https://shujaa-portfolio.vercel.app/." },
   { keys: ['experience', 'internship', 'precise tech', 'career', 'employment'], text: "Shujaa has internship experience associated with Precise Tech and has built academic, self-initiated, and portfolio projects across web and software development. His public profile does not specify internship dates, exact responsibilities, or a total number of professional years, so I won't guess. Contact him for details: https://shujaa-portfolio.vercel.app/#contact." },
   { keys: ['years of experience', 'how many years', 'number of years'], text: "A verified total number of professional experience years is not listed in Shujaa's portfolio, so I don't want to give you an inaccurate figure. You can ask him directly: https://shujaa-portfolio.vercel.app/#contact." },
   { keys: ['skills', 'technologies', 'tech stack', 'programming languages', 'frameworks'], text: "Shujaa's listed skills include HTML, CSS, JavaScript, React, Node.js, Express.js, REST APIs, Firebase, Firestore, SQL, MongoDB, Supabase, PostgreSQL, C++, Dart, and Flutter. His work spans frontend, backend, database integration, and Android app development." },
@@ -29,7 +29,7 @@ function answerFor(question) {
     let score = 0
     for (const key of item.keys) {
       const k = normalize(key)
-      if (q.includes(k)) score = Math.max(score, k.includes(' ') ? 6 + k.split(' ').length : 3)
+      if (q.includes(k)) score = Math.max(score, k.includes(' ') ? 2 + k.split(' ').length : 5)
       else {
         const parts = k.split(' ').filter(w => w.length > 2 && !STOP.has(w))
         const overlap = parts.filter(w => words.has(w)).length
