@@ -4,6 +4,25 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star, X } from 'lucide-reac
 
 const API = '/api'
 
+function ReviewCard({ review, side = false }) {
+  if (!review) return null
+  return (
+    <article className={side ? 'review-card-3d review-side-card' : 'review-card-3d review-main-card'}>
+      <div className="review-card-topline">
+        <span className="review-quote-icon"><Quote size={side ? 16 : 21} /></span>
+        <span className="review-card-stars">{[1, 2, 3, 4, 5].map(n => <Star key={n} size={side ? 11 : 14} fill={n <= review.rating ? 'currentColor' : 'none'} />)}</span>
+      </div>
+      <p>{review.message}</p>
+      <div className="review-author">
+        <div className="review-avatar">{(review.display_name || 'C').trim().charAt(0).toUpperCase()}</div>
+        <div><b>{review.display_name}</b><span>{new Date(review.created_at).toLocaleDateString()}</span></div>
+        {!side && <span className="review-approved">VERIFIED FEEDBACK</span>}
+      </div>
+      {!side && review.owner_reply && <div className="owner-reply"><b>Reply from Shujaa</b><p>{review.owner_reply}</p></div>}
+    </article>
+  )
+}
+
 function ReviewSection() {
   const [reviews, setReviews] = useState([])
   const [stats, setStats] = useState({ count: 0, average: 0 })
@@ -15,21 +34,30 @@ function ReviewSection() {
   const [formOpen, setFormOpen] = useState(false)
   const reduceMotion = useReducedMotion()
 
-  async function loadReviews() {
-    try {
-      const response = await fetch(API + '/reviews')
-      if (!response.ok) throw new Error('Reviews are temporarily unavailable.')
-      const data = await response.json()
-      setReviews(data.reviews || [])
-      setStats(data.stats || { count: 0, average: 0 })
-    } catch {
-      setFeedback('Reviews are temporarily unavailable. Please try again later.')
-    } finally {
-      setLoading(false)
-    }
-  }
+  useEffect(() => {
+    const controller = new AbortController()
 
-  useEffect(() => { loadReviews() }, [])
+    fetch(API + '/reviews', { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Reviews are temporarily unavailable.')
+        return response.json()
+      })
+      .then(data => {
+        if (controller.signal.aborted) return
+        setReviews(data.reviews || [])
+        setStats(data.stats || { count: 0, average: 0 })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setFeedback('Reviews are temporarily unavailable. Please try again later.')
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+
+    return () => controller.abort()
+  }, [])
 
   function moveReview(direction) {
     setActiveReview(index => (index + direction + reviews.length) % reviews.length)
@@ -69,25 +97,6 @@ function ReviewSection() {
   const active = reviews[activeReview]
   const previous = reviews.length > 1 ? reviews[(activeReview - 1 + reviews.length) % reviews.length] : null
   const next = reviews.length > 1 ? reviews[(activeReview + 1) % reviews.length] : null
-
-  function ReviewCard({ review, side = false }) {
-    if (!review) return null
-    return (
-      <article className={side ? 'review-card-3d review-side-card' : 'review-card-3d review-main-card'}>
-        <div className="review-card-topline">
-          <span className="review-quote-icon"><Quote size={side ? 16 : 21} /></span>
-          <span className="review-card-stars">{[1, 2, 3, 4, 5].map(n => <Star key={n} size={side ? 11 : 14} fill={n <= review.rating ? 'currentColor' : 'none'} />)}</span>
-        </div>
-        <p>{review.message}</p>
-        <div className="review-author">
-          <div className="review-avatar">{(review.display_name || 'C').trim().charAt(0).toUpperCase()}</div>
-          <div><b>{review.display_name}</b><span>{new Date(review.created_at).toLocaleDateString()}</span></div>
-          {!side && <span className="review-approved">VERIFIED FEEDBACK</span>}
-        </div>
-        {!side && review.owner_reply && <div className="owner-reply"><b>Reply from Shujaa</b><p>{review.owner_reply}</p></div>}
-      </article>
-    )
-  }
 
   return (
     <section className="section-shell reviews-section" id="reviews">

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Braces, Code2, Database, Server, Smartphone } from 'lucide-react'
+import { Braces, Code2, Database, Server } from 'lucide-react'
 
 const groups = [
   { title: 'Frontend development', description: 'Responsive interfaces and clear, accessible user journeys.', icon: Code2, skills: ['HTML', 'CSS', 'JavaScript', 'React'] },
