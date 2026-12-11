@@ -21,7 +21,7 @@ function ReviewCard({ review, side = false }) {
       {!side && review.owner_reply && <div className="owner-reply"><b>Reply from Shujaa</b><p>{review.owner_reply}</p></div>}
     </article>
   )
-  }
+}
 
 function ReviewSection() {
   const [reviews, setReviews] = useState([])
@@ -88,8 +88,6 @@ function ReviewSection() {
   const active = reviews[activeReview]
   const previous = reviews.length > 1 ? reviews[(activeReview - 1 + reviews.length) % reviews.length] : null
   const next = reviews.length > 1 ? reviews[(activeReview + 1) % reviews.length] : null
-
-
 
   return (
     <section className="section-shell reviews-section" id="reviews">
