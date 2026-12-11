@@ -24,6 +24,12 @@ A responsive, light-themed developer portfolio built with **React, Vite, and Jav
 - Animated sections and responsive navigation.
 - Deployed on Vercel with GitHub-connected deployments.
 
+## Featured full-stack project
+
+- **InventoryHub:** https://inventoryhub-di06v3lha-shujaa396s-projects.vercel.app
+- **Source code:** https://github.com/Shujaa396/inventory-management-system
+- **Implementation:** Supabase email authentication, PostgreSQL persistence, and Row Level Security policies that isolate each user's inventory.
+
 ## Tech stack
 
 - React 19
