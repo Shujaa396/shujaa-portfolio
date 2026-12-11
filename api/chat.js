@@ -90,7 +90,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Please enter a question about Shujaa.' })
   }
 
-  const authToken = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN
+  const authToken = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || req.headers['x-vercel-oidc-token']
   if (!authToken) {
     return res.status(503).json({ error: 'The AI service is not configured yet. Please try again later.' })
   }
