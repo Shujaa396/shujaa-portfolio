@@ -26,6 +26,7 @@ function Navbar() {
         </a>
         <div className="desktop-nav">
           {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          <a className="nav-ai-link" href="/meet-shujaa">Meet Shujaa AI <ArrowUpRight size={13} /></a>
         </div>
         <a className="nav-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={15} /></a>
         <button
@@ -61,6 +62,9 @@ function Navbar() {
                 {label}<ArrowUpRight size={15} />
               </motion.a>
             ))}
+            <motion.a href="/meet-shujaa" onClick={closeMenu} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }}>
+              Meet Shujaa AI <ArrowUpRight size={15} />
+            </motion.a>
           </motion.div>
         )}
       </AnimatePresence>
