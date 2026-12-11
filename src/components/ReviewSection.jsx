@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star, X } from 'lucide-react'
 
@@ -34,21 +34,30 @@ function ReviewSection() {
   const [formOpen, setFormOpen] = useState(false)
   const reduceMotion = useReducedMotion()
 
-  const loadReviews = useCallback(async () => {
-    try {
-      const response = await fetch(API + '/reviews')
-      if (!response.ok) throw new Error('Reviews are temporarily unavailable.')
-      const data = await response.json()
-      setReviews(data.reviews || [])
-      setStats(data.stats || { count: 0, average: 0 })
-    } catch {
-      setFeedback('Reviews are temporarily unavailable. Please try again later.')
-    } finally {
-      setLoading(false)
-    }
-  }, [])
+  useEffect(() => {
+    const controller = new AbortController()
 
-  useEffect(() => { loadReviews() }, [loadReviews])
+    fetch(API + '/reviews', { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Reviews are temporarily unavailable.')
+        return response.json()
+      })
+      .then(data => {
+        if (controller.signal.aborted) return
+        setReviews(data.reviews || [])
+        setStats(data.stats || { count: 0, average: 0 })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setFeedback('Reviews are temporarily unavailable. Please try again later.')
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+
+    return () => controller.abort()
+  }, [])
 
   function moveReview(direction) {
     setActiveReview(index => (index + direction + reviews.length) % reviews.length)
