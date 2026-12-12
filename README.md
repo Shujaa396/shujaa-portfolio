@@ -52,14 +52,15 @@ npm run dev
 
 Vite prints the local development URL in the terminal.
 
-## Check and build
+## Check, test, and build
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
-The production build is generated in `dist/`.
+The API tests use Node.js's built-in test runner and do not connect to production Firebase or require service-account credentials. The production build is generated in `dist/`.
 
 ## Backend configuration
 
@@ -88,7 +89,9 @@ src/
   light-theme.css
 api/
   enquiries.js  # Contact form API
+  enquiries.test.js # Contact API tests
   reviews.js    # Review API
+  reviews.test.js # Review API tests
 lib/
   firebaseAdmin.js
 public/
