@@ -18,9 +18,10 @@ import './apple-motion.css'
 import './full-site-3d.css'
 import './portfolio-polish.css'
 import './editorial-tech-theme.css'
+import './projects-carousel.css'
 
 function App() {
-  const isMeetPage = window.location.pathname.replace(/\/+$/, '') === '/meet-shujaa'
+  const isMeetPage = window.location.pathname.replace(/\\/+$/, '') === '/meet-shujaa'
 
   if (isMeetPage) return <MeetShujaa />
 
