@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Bot, Check, LoaderCircle, RotateCcw, Send, Sparkles } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import './MeetShujaa.css'
+import './MeetEditorialTheme.css'
 
 const suggestions = [
   'Tell me about Shujaa',
@@ -80,7 +81,7 @@ function MeetShujaa() {
         <aside className="meet-intro">
           <div className="meet-kicker"><span className="meet-live-dot" /> PERSONAL AI ASSISTANT</div>
           <h1>Get to know<br /><span>Shujaa.</span></h1>
-          <p className="meet-description">A simple way to explore my work, skills and projects. Ask a question and get an answer based on the information in my portfolio.</p>
+          <p className="meet-description">Think of this as a guided tour of my work, without the awkward small talk. Ask about projects, tools, or what working together could look like.</p>
           <div className="meet-profile">
             <div className="meet-avatar">SH</div>
             <div><strong>Syed Shujaa Hussain</strong><span>Full-Stack Web Developer</span></div>
