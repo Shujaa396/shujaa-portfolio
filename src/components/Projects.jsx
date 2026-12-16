@@ -1,5 +1,3 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, BatteryCharging, Building2, GitBranch, ShoppingBag, Waypoints } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 
@@ -117,21 +115,11 @@ function projectNumber(type) {
   return type === 'cart' ? '01' : type === 'traffic' ? '02' : type === 'power' ? '03' : '04'
 }
 
-function ScrollProjectCard({ project, index, progress }) {
-  const start = index / projects.length
-  const end = (index + 1) / projects.length
-  const input = [Math.max(0, start - 0.1), start + 0.08, end, end + 0.1]
-  const y = useTransform(progress, input, [110, 0, -35, -125])
-  const scale = useTransform(progress, input, [0.84, 1, 0.96, 0.88])
-  const rotateX = useTransform(progress, input, [9, 0, -2, -7])
-  const opacity = useTransform(progress, input, [0, 1, 1, 0])
+function ScrollProjectCard({ project }) {
   const Icon = project.icon
 
   return (
-    <motion.article
-      className="project-card projects-scroll-card"
-      style={{ y, scale, rotateX, opacity, zIndex: projects.length - index }}
-    >
+    <article className="project-card projects-scroll-card">
       <ProjectVisual type={project.type} Icon={Icon} />
       <div className="project-content">
         <div className="project-meta">
@@ -155,19 +143,13 @@ function ScrollProjectCard({ project, index, progress }) {
           )}
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }
 
 function Projects() {
-  const sectionRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end end'],
-  })
-
   return (
-    <section className="section-shell projects-section projects-scroll-section" id="projects" ref={sectionRef}>
+    <section className="section-shell projects-section projects-scroll-section" id="projects">
       <div className="container">
         <div className="section-heading section-heading-row">
           <div>
@@ -185,12 +167,7 @@ function Projects() {
         <div className="projects-scroll-stage">
           <div className="projects-scroll-glow" aria-hidden="true" />
           {projects.map((project, index) => (
-            <ScrollProjectCard
-              key={project.number}
-              project={project}
-              index={index}
-              progress={scrollYProgress}
-            />
+            <ScrollProjectCard key={project.number} project={project} />
           ))}
         </div>
         <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, not a commissioned client project. Other projects link directly to their source repositories.</p>
