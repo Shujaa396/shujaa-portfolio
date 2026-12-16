@@ -20,7 +20,7 @@ import './portfolio-polish.css'
 import './editorial-tech-theme.css'
 
 function App() {
-  const isMeetPage = window.location.pathname.replace(/\\/+$/, '') === '/meet-shujaa'
+  const isMeetPage = window.location.pathname.replace(/\/+$/, '') === '/meet-shujaa'
 
   if (isMeetPage) return <MeetShujaa />
 
