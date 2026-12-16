@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { ArrowUpRight, BatteryCharging, Building2, GitBranch, ShoppingBag, Waypoints } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 
@@ -106,50 +107,14 @@ function ProjectVisual({ type, Icon }) {
           <div className="visual-float visual-float-cart"><Icon size={20} /></div>
         </>
       )}
-      <span className="visual-number">{projectNumber(type)}</span>
+      <span className="visual-number">{type === 'cart' ? '01' : type === 'traffic' ? '02' : type === 'power' ? '03' : '04'}</span>
     </div>
-  )
-}
-
-function projectNumber(type) {
-  return type === 'cart' ? '01' : type === 'traffic' ? '02' : type === 'power' ? '03' : '04'
-}
-
-function ScrollProjectCard({ project }) {
-  const Icon = project.icon
-
-  return (
-    <article className="project-card projects-scroll-card">
-      <ProjectVisual type={project.type} Icon={Icon} />
-      <div className="project-content">
-        <div className="project-meta">
-          <span>PROJECT {project.number}</span>
-          <GitBranch size={14} />
-        </div>
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-        <div className="project-tags">
-          {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-        </div>
-        <div className="project-card-actions">
-          <a className="project-link" href={project.link} target="_blank" rel="noopener noreferrer">
-            {project.github && <FaGithub size={16} />}
-            {project.linkLabel} <ArrowUpRight size={15} />
-          </a>
-          {project.sourceLink && (
-            <a className="project-link" href={project.sourceLink} target="_blank" rel="noopener noreferrer">
-              <FaGithub size={16} /> View source on GitHub <ArrowUpRight size={15} />
-            </a>
-          )}
-        </div>
-      </div>
-    </article>
   )
 }
 
 function Projects() {
   return (
-    <section className="section-shell projects-section projects-scroll-section" id="projects">
+    <section className="section-shell projects-section" id="projects">
       <div className="container">
         <div className="section-heading section-heading-row">
           <div>
@@ -160,15 +125,39 @@ function Projects() {
             More on GitHub <ArrowUpRight size={16} />
           </a>
         </div>
-        <div className="projects-scroll-intro">
-          <p className="projects-intro">Scroll to explore selected web, backend and mobile projects. Each project moves into focus as you move down the page.</p>
-          <span className="projects-scroll-hint"><span /> SCROLL TO EXPLORE</span>
-        </div>
-        <div className="projects-scroll-stage">
-          <div className="projects-scroll-glow" aria-hidden="true" />
-          {projects.map((project, index) => (
-            <ScrollProjectCard key={project.number} project={project} />
-          ))}
+        <p className="projects-intro">A selection of web, backend and mobile projects. Each card links to its source or live concept so you can explore the implementation.</p>
+        <div className="projects-grid">
+          {projects.map((project, index) => {
+            const Icon = project.icon
+            return (
+              <motion.article
+                className="project-card"
+                key={project.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ duration: 0.48, delay: index * 0.07 }}
+                whileHover={{ y: -5 }}
+              >
+                <ProjectVisual type={project.type} Icon={Icon} />
+                <div className="project-content">
+                  <div className="project-meta"><span>PROJECT {project.number}</span><GitBranch size={14} /></div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                  <a className="project-link" href={project.link} target="_blank" rel="noopener noreferrer">
+                    {project.github && <FaGithub size={16} />}
+                    {project.linkLabel} <ArrowUpRight size={15} />
+                  </a>
+                  {project.sourceLink && (
+                    <a className="project-link" href={project.sourceLink} target="_blank" rel="noopener noreferrer">
+                      <FaGithub size={16} /> View source on GitHub <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                </div>
+              </motion.article>
+            )
+          })}
         </div>
         <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, not a commissioned client project. Other projects link directly to their source repositories.</p>
       </div>
