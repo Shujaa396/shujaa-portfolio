@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Bot, X, Send, Sparkles, LoaderCircle, ArrowUpRight } from 'lucide-react'
 import './FloatingMeetShujaa.css'
+import './MeetEditorialTheme.css'
 
 const starters = ['Tell me about Shujaa', 'What projects has he built?', 'How can I hire him?']
 const greeting = { role: 'assistant', content: "Hi! I'm Meet Shujaa. Ask me about Shujaa's skills, projects, services, or how to work with him." }
@@ -65,7 +66,7 @@ export default function FloatingMeetShujaa() {
         <div className="meet-widget-intro">
           <span className="meet-widget-kicker">YOUR QUICK GUIDE</span>
           <h3>How can I help?</h3>
-          <p>Ask about Shujaa's experience, skills, projects, or services.</p>
+          <p>Ask about the work, the tools behind it, or what working together could look like. No awkward small talk required.</p>
         </div>
         <div className="meet-widget-messages" aria-live="polite">
           {messages.map((message, index) => (
