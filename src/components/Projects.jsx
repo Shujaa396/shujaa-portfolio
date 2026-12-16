@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BatteryCharging, Building2, GitBranch, ShoppingBag, Waypoints } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
-import '../projects-carousel.css'
 
 const projects = [
   {
@@ -51,6 +50,27 @@ const projects = [
     github: false,
   },
 ]
+
+const slideVariants = {
+  enter: (direction) => ({
+    opacity: 0,
+    x: direction > 0 ? 110 : -110,
+    rotateY: direction > 0 ? 16 : -16,
+    scale: 0.96,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    rotateY: 0,
+    scale: 1,
+  },
+  exit: (direction) => ({
+    opacity: 0,
+    x: direction > 0 ? -90 : 90,
+    rotateY: direction > 0 ? -13 : 13,
+    scale: 0.97,
+  }),
+}
 
 function ProjectVisual({ type, Icon }) {
   return (
@@ -124,10 +144,15 @@ function Projects() {
   const activeProject = projects[activeIndex]
   const Icon = activeProject.icon
 
-  const goTo = (nextIndex) => {
-    const next = (nextIndex + projects.length) % projects.length
-    setDirection(next >= activeIndex ? 1 : -1)
-    setActiveIndex(next)
+  const changeProject = (nextDirection) => {
+    setDirection(nextDirection)
+    setActiveIndex((current) => (current + nextDirection + projects.length) % projects.length)
+  }
+
+  const selectProject = (index) => {
+    if (index === activeIndex) return
+    setDirection(index > activeIndex ? 1 : -1)
+    setActiveIndex(index)
   }
 
   return (
@@ -142,35 +167,39 @@ function Projects() {
             More on GitHub <ArrowUpRight size={16} />
           </a>
         </div>
-        <p className="projects-intro">A selection of web, backend and mobile projects. Explore each slide to see the work, technologies and live or source links.</p>
+        <div className="projects-carousel-heading">
+          <p className="projects-intro">Explore selected web, backend and mobile projects. Move through the collection to see the work, technology and live links.</p>
+          <span className="projects-counter" aria-live="polite">
+            <strong>{activeProject.number}</strong><span> / 0{projects.length}</span>
+          </span>
+        </div>
 
-        <div className="projects-carousel" aria-label="Project showcase carousel">
-          <div className="projects-carousel-stage">
-            <AnimatePresence mode="wait" initial={false} custom={direction}>
-              <motion.article
-                className="projects-carousel-card"
-                key={activeProject.title}
-                custom={direction}
-                initial={{ opacity: 0, x: direction > 0 ? 90 : -90, rotateY: direction > 0 ? -9 : 9, scale: 0.97 }}
-                animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
-                exit={{ opacity: 0, x: direction > 0 ? -90 : 90, rotateY: direction > 0 ? 9 : -9, scale: 0.97 }}
-                transition={{ type: 'spring', stiffness: 155, damping: 22, mass: 0.85 }}
-                whileHover={{ rotateX: -1.5, rotateY: 1.5, z: 18, scale: 1.008 }}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.12}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -65) goTo(activeIndex + 1)
-                  if (info.offset.x > 65) goTo(activeIndex - 1)
-                }}
-                style={{ transformStyle: 'preserve-3d' }}
-              >
-                <ProjectVisual type={activeProject.type} Icon={Icon} />
-                <div className="project-content">
-                  <div className="project-meta"><span>PROJECT {activeProject.number} / 0{projects.length}</span><GitBranch size={15} /></div>
-                  <h3>{activeProject.title}</h3>
-                  <p>{activeProject.description}</p>
-                  <div className="project-tags">{activeProject.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        <div className="projects-carousel" aria-label="Project showcase">
+          <div className="projects-carousel-glow" aria-hidden="true" />
+          <AnimatePresence initial={false} mode="wait" custom={direction}>
+            <motion.article
+              className="project-card projects-carousel-card"
+              key={activeProject.title}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              <ProjectVisual type={activeProject.type} Icon={Icon} />
+              <div className="project-content">
+                <div className="project-meta">
+                  <span>PROJECT {activeProject.number}</span>
+                  <GitBranch size={14} />
+                </div>
+                <h3>{activeProject.title}</h3>
+                <p>{activeProject.description}</p>
+                <div className="project-tags">
+                  {activeProject.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                </div>
+                <div className="project-card-actions">
                   <a className="project-link" href={activeProject.link} target="_blank" rel="noopener noreferrer">
                     {activeProject.github && <FaGithub size={16} />}
                     {activeProject.linkLabel} <ArrowUpRight size={15} />
@@ -181,40 +210,34 @@ function Projects() {
                     </a>
                   )}
                 </div>
-              </motion.article>
-            </AnimatePresence>
-          </div>
+              </div>
+            </motion.article>
+          </AnimatePresence>
+        </div>
 
-          <div className="projects-carousel-controls">
-            <div className="projects-carousel-count" aria-live="polite">
-              <span>{String(activeIndex + 1).padStart(2, '0')}</span>
-              <span>/ {String(projects.length).padStart(2, '0')}</span>
-            </div>
-            <div className="projects-carousel-progress" aria-hidden="true">
-              <span style={{ width: ((activeIndex + 1) / projects.length * 100) + '%' }} />
-            </div>
-            <div className="projects-carousel-actions">
-              <button className="projects-carousel-arrow" type="button" onClick={() => goTo(activeIndex - 1)} aria-label="Previous project">
-                <ArrowLeft size={17} />
-              </button>
-              <button className="projects-carousel-arrow" type="button" onClick={() => goTo(activeIndex + 1)} aria-label="Next project">
-                <ArrowRight size={17} />
-              </button>
-            </div>
-          </div>
-          <div className="projects-carousel-dots" aria-label="Choose a project">
+        <div className="projects-carousel-controls">
+          <div className="projects-pagination" aria-label="Choose a project">
             {projects.map((project, index) => (
               <button
-                className="projects-carousel-dot"
+                className={'project-pagination-dot' + (index === activeIndex ? ' is-active' : '')}
                 key={project.number}
                 type="button"
-                aria-label={'Show project ' + (index + 1) + ': ' + project.title}
-                aria-current={index === activeIndex ? 'true' : 'false'}
-                onClick={() => goTo(index)}
-              />
+                onClick={() => selectProject(index)}
+                aria-label={'Show project ' + project.number + ': ' + project.title}
+                aria-current={index === activeIndex ? 'true' : undefined}
+              >
+                <span />
+              </button>
             ))}
           </div>
-          <p className="projects-carousel-hint">Use the arrows, dots or swipe the card to explore projects</p>
+          <div className="projects-carousel-buttons">
+            <button type="button" className="project-carousel-button" onClick={() => changeProject(-1)} aria-label="Previous project">
+              <ArrowLeft size={18} />
+            </button>
+            <button type="button" className="project-carousel-button project-carousel-next" onClick={() => changeProject(1)} aria-label="Next project">
+              <ArrowRight size={18} />
+            </button>
+          </div>
         </div>
         <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, not a commissioned client project. Other projects link directly to their source repositories.</p>
       </div>
