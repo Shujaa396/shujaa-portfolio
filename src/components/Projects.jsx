@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, BatteryCharging, Building2, GitBranch, ShoppingBag, Waypoints } from 'lucide-react'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { ArrowUpRight, BatteryCharging, Building2, GitBranch, ShoppingBag, Waypoints } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 
 const projects = [
@@ -50,27 +50,6 @@ const projects = [
     github: false,
   },
 ]
-
-const slideVariants = {
-  enter: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? 110 : -110,
-    rotateY: direction > 0 ? 16 : -16,
-    scale: 0.96,
-  }),
-  center: {
-    opacity: 1,
-    x: 0,
-    rotateY: 0,
-    scale: 1,
-  },
-  exit: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? -90 : 90,
-    rotateY: direction > 0 ? -13 : 13,
-    scale: 0.97,
-  }),
-}
 
 function ProjectVisual({ type, Icon }) {
   return (
@@ -138,25 +117,57 @@ function projectNumber(type) {
   return type === 'cart' ? '01' : type === 'traffic' ? '02' : type === 'power' ? '03' : '04'
 }
 
-function Projects() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [direction, setDirection] = useState(1)
-  const activeProject = projects[activeIndex]
-  const Icon = activeProject.icon
-
-  const changeProject = (nextDirection) => {
-    setDirection(nextDirection)
-    setActiveIndex((current) => (current + nextDirection + projects.length) % projects.length)
-  }
-
-  const selectProject = (index) => {
-    if (index === activeIndex) return
-    setDirection(index > activeIndex ? 1 : -1)
-    setActiveIndex(index)
-  }
+function ScrollProjectCard({ project, index, progress }) {
+  const start = index / projects.length
+  const end = (index + 1) / projects.length
+  const input = [Math.max(0, start - 0.1), start + 0.08, end, end + 0.1]
+  const y = useTransform(progress, input, [110, 0, -35, -125])
+  const scale = useTransform(progress, input, [0.84, 1, 0.96, 0.88])
+  const rotateX = useTransform(progress, input, [9, 0, -2, -7])
+  const opacity = useTransform(progress, input, [0, 1, 1, 0])
+  const Icon = project.icon
 
   return (
-    <section className="section-shell projects-section" id="projects">
+    <motion.article
+      className="project-card projects-scroll-card"
+      style={{ y, scale, rotateX, opacity, zIndex: projects.length - index }}
+    >
+      <ProjectVisual type={project.type} Icon={Icon} />
+      <div className="project-content">
+        <div className="project-meta">
+          <span>PROJECT {project.number}</span>
+          <GitBranch size={14} />
+        </div>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        <div className="project-tags">
+          {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+        </div>
+        <div className="project-card-actions">
+          <a className="project-link" href={project.link} target="_blank" rel="noopener noreferrer">
+            {project.github && <FaGithub size={16} />}
+            {project.linkLabel} <ArrowUpRight size={15} />
+          </a>
+          {project.sourceLink && (
+            <a className="project-link" href={project.sourceLink} target="_blank" rel="noopener noreferrer">
+              <FaGithub size={16} /> View source on GitHub <ArrowUpRight size={15} />
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
+function Projects() {
+  const sectionRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  })
+
+  return (
+    <section className="section-shell projects-section projects-scroll-section" id="projects" ref={sectionRef}>
       <div className="container">
         <div className="section-heading section-heading-row">
           <div>
@@ -167,77 +178,20 @@ function Projects() {
             More on GitHub <ArrowUpRight size={16} />
           </a>
         </div>
-        <div className="projects-carousel-heading">
-          <p className="projects-intro">Explore selected web, backend and mobile projects. Move through the collection to see the work, technology and live links.</p>
-          <span className="projects-counter" aria-live="polite">
-            <strong>{activeProject.number}</strong><span> / 0{projects.length}</span>
-          </span>
+        <div className="projects-scroll-intro">
+          <p className="projects-intro">Scroll to explore selected web, backend and mobile projects. Each project moves into focus as you move down the page.</p>
+          <span className="projects-scroll-hint"><span /> SCROLL TO EXPLORE</span>
         </div>
-
-        <div className="projects-carousel" aria-label="Project showcase">
-          <div className="projects-carousel-glow" aria-hidden="true" />
-          <AnimatePresence initial={false} mode="wait" custom={direction}>
-            <motion.article
-              className="project-card projects-carousel-card"
-              key={activeProject.title}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              <ProjectVisual type={activeProject.type} Icon={Icon} />
-              <div className="project-content">
-                <div className="project-meta">
-                  <span>PROJECT {activeProject.number}</span>
-                  <GitBranch size={14} />
-                </div>
-                <h3>{activeProject.title}</h3>
-                <p>{activeProject.description}</p>
-                <div className="project-tags">
-                  {activeProject.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                </div>
-                <div className="project-card-actions">
-                  <a className="project-link" href={activeProject.link} target="_blank" rel="noopener noreferrer">
-                    {activeProject.github && <FaGithub size={16} />}
-                    {activeProject.linkLabel} <ArrowUpRight size={15} />
-                  </a>
-                  {activeProject.sourceLink && (
-                    <a className="project-link" href={activeProject.sourceLink} target="_blank" rel="noopener noreferrer">
-                      <FaGithub size={16} /> View source on GitHub <ArrowUpRight size={15} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.article>
-          </AnimatePresence>
-        </div>
-
-        <div className="projects-carousel-controls">
-          <div className="projects-pagination" aria-label="Choose a project">
-            {projects.map((project, index) => (
-              <button
-                className={'project-pagination-dot' + (index === activeIndex ? ' is-active' : '')}
-                key={project.number}
-                type="button"
-                onClick={() => selectProject(index)}
-                aria-label={'Show project ' + project.number + ': ' + project.title}
-                aria-current={index === activeIndex ? 'true' : undefined}
-              >
-                <span />
-              </button>
-            ))}
-          </div>
-          <div className="projects-carousel-buttons">
-            <button type="button" className="project-carousel-button" onClick={() => changeProject(-1)} aria-label="Previous project">
-              <ArrowLeft size={18} />
-            </button>
-            <button type="button" className="project-carousel-button project-carousel-next" onClick={() => changeProject(1)} aria-label="Next project">
-              <ArrowRight size={18} />
-            </button>
-          </div>
+        <div className="projects-scroll-stage">
+          <div className="projects-scroll-glow" aria-hidden="true" />
+          {projects.map((project, index) => (
+            <ScrollProjectCard
+              key={project.number}
+              project={project}
+              index={index}
+              progress={scrollYProgress}
+            />
+          ))}
         </div>
         <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, not a commissioned client project. Other projects link directly to their source repositories.</p>
       </div>
