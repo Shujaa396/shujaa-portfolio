@@ -1,0 +1,76 @@
+.doomsday-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(88px, 10vw, 144px) 24px;
+  color: #f5f5f7;
+  background:
+    radial-gradient(ellipse at 80% 8%, rgba(116, 139, 85, .19), transparent 36%),
+    radial-gradient(ellipse at 10% 45%, rgba(91, 67, 42, .16), transparent 34%),
+    #080a09;
+}
+.doomsday-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .17;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+.doomsday-shell { width: min(1120px, 100%); margin: 0 auto; }
+.doomsday-heading { max-width: 760px; }
+.doomsday-kicker, .doomsday-eyebrow, .doomsday-meta, .doomsday-trailer-top, .doomsday-trailer-caption, .doomsday-cast-index {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: .16em;
+}
+.doomsday-kicker { display: inline-flex; align-items: center; gap: 10px; color: #b8c5a5; font-size: 11px; }
+.doomsday-kicker > span, .doomsday-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #b6d38a; box-shadow: 0 0 14px #b6d38a; }
+.doomsday-eyebrow { margin: 30px 0 10px; color: #a8b39a; font-size: 10px; }
+.doomsday-heading h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(54px, 10vw, 112px); line-height: .88; letter-spacing: -.075em; font-weight: 700; }
+.doomsday-heading h2 span { color: #a8c18a; text-shadow: 0 0 44px rgba(168,193,138,.16); }
+.doomsday-intro { max-width: 520px; margin: 26px 0 0; color: #a9ada5; font-size: clamp(15px, 2vw, 18px); line-height: 1.7; }
+.doomsday-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.doomsday-actions a, .doomsday-cast-heading a { display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+.doomsday-actions a:hover, .doomsday-cast-heading a:hover { transform: translateY(-2px); }
+.doomsday-primary { padding: 13px 18px; border: 1px solid #c4d5a7; border-radius: 5px; background: #c4d5a7; color: #10150d; font-size: 13px; font-weight: 700; }
+.doomsday-primary:hover { background: #d6e5bd; }
+.doomsday-secondary { padding: 13px 17px; border: 1px solid rgba(255,255,255,.18); border-radius: 5px; color: #e9ece5; font-size: 13px; }
+.doomsday-secondary:hover { border-color: rgba(196,213,167,.65); }
+.doomsday-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; color: #7e8678; font-size: 9px; }
+.doomsday-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.doomsday-trailer { margin-top: 64px; padding: 12px; border: 1px solid rgba(190,207,164,.19); border-radius: 10px; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015)); box-shadow: 0 30px 90px rgba(0,0,0,.34); }
+.doomsday-trailer-top, .doomsday-trailer-caption { display: flex; justify-content: space-between; gap: 12px; padding: 9px 7px 13px; color: #a8b39a; font-size: 9px; }
+.doomsday-trailer-top span:first-child { display: inline-flex; align-items: center; gap: 9px; }
+.doomsday-live-dot { width: 6px; height: 6px; }
+.doomsday-video { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 5px; background: #000; }
+.doomsday-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.doomsday-trailer-caption { padding: 13px 7px 3px; color: #737b6e; }
+.doomsday-cast { margin-top: 76px; }
+.doomsday-cast-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.doomsday-cast-heading .doomsday-eyebrow { margin: 0 0 9px; }
+.doomsday-cast-heading h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(25px, 4vw, 38px); letter-spacing: -.045em; }
+.doomsday-cast-heading h3 span { color: #a8c18a; }
+.doomsday-cast-heading a { color: #b8c5a5; font-size: 12px; }
+.doomsday-cast-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.doomsday-cast-card { display: flex; flex-direction: column; min-height: 116px; padding: 17px; border: 1px solid rgba(255,255,255,.09); border-radius: 6px; background: rgba(255,255,255,.025); }
+.doomsday-cast-index { margin-bottom: 16px; color: #81906f; font-size: 9px; }
+.doomsday-cast-card strong { color: #f1f2ed; font-size: 14px; font-weight: 600; }
+.doomsday-cast-card > span:last-child { margin-top: 5px; color: #858b80; font-size: 12px; }
+.doomsday-notice { display: flex; align-items: flex-start; gap: 10px; margin-top: 26px; color: #7f877a; }
+.doomsday-notice svg { flex: 0 0 auto; margin-top: 2px; color: #a8c18a; }
+.doomsday-notice p { margin: 0; font-size: 11px; line-height: 1.6; }
+@media (max-width: 680px) {
+  .doomsday-section { padding-inline: 17px; }
+  .doomsday-trailer { margin-top: 44px; padding: 7px; }
+  .doomsday-cast { margin-top: 54px; }
+  .doomsday-cast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .doomsday-cast-card { min-height: 108px; padding: 13px; }
+  .doomsday-cast-heading { align-items: start; }
+  .doomsday-meta { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doomsday-actions a, .doomsday-cast-heading a { transition: none; }
+}
