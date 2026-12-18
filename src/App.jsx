@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import DoomsdaySection from './components/DoomsdaySection.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
@@ -30,6 +31,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <DoomsdaySection />
         <About />
         <Skills />
         <Projects />
