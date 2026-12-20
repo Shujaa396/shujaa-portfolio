@@ -1,7 +1,6 @@
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
-import DoomsdaySection from './components/DoomsdaySection.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
@@ -22,7 +21,7 @@ import './editorial-tech-theme.css'
 import './projects-carousel.css'
 
 function App() {
-  const isMeetPage = window.location.pathname.replace(/\/+$/, '') === '/meet-shujaa'
+  const isMeetPage = window.location.pathname.replace(/\\/+$/, '') === '/meet-shujaa'
 
   if (isMeetPage) return <MeetShujaa />
 
@@ -31,7 +30,6 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <DoomsdaySection />
         <About />
         <Skills />
         <Projects />
