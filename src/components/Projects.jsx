@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, BatteryCharging, Building2, GitBranch, ShoppingBag, Waypoints } from 'lucide-react'
+import { ArrowUpRight, BatteryCharging, Building2, GitBranch, ShieldCheck, ShoppingBag, Waypoints } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 
 const projects = [
@@ -46,6 +46,18 @@ const projects = [
     icon: Building2,
     link: 'https://brightline.hatchable.site',
     linkLabel: 'View live demo',
+    github: false,
+  },
+  {
+    number: '05',
+    title: 'ReviewGuard AI — AI-Powered GitHub Action',
+    description: 'An open-source Python GitHub Action that reviews pull requests for potential correctness, security, maintainability and testing issues, then posts structured AI-generated findings directly on GitHub.',
+    tags: ['Python', 'GitHub Actions', 'LLM API Integration', 'Automated Code Review'],
+    type: 'reviewguard',
+    icon: ShieldCheck,
+    link: 'https://reviewguard-ai-shujaa396s-projects.vercel.app',
+    linkLabel: 'Open product website',
+    sourceLink: 'https://github.com/Shujaa396/ReviewGuard-AI',
     github: false,
   },
 ]
