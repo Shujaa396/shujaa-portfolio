@@ -10,7 +10,7 @@ const projects = [
     tags: ['C#', '.NET 10', 'WPF / XAML', 'Roslyn', 'SQLite'],
     type: 'traffic',
     icon: Waypoints,
-    link: 'https://codemap-explorer-shujaa396s-projects.vercel.app',
+    link: 'https://codemap-explorer.vercel.app',
     linkLabel: 'Explore project website',
     sourceLink: 'https://github.com/Shujaa396/CodeMap',
     downloadLink: 'https://github.com/Shujaa396/CodeMap/releases/tag/v1.0.0',
