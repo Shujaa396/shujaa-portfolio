@@ -5,6 +5,19 @@ import { FaGithub } from 'react-icons/fa6'
 const projects = [
   {
     number: '01',
+    title: 'CodeMap — Software Dependency Explorer',
+    description: 'A Windows desktop tool that analyzes C# source with Roslyn, visualizes directed dependencies, detects cycles with graph algorithms, and stores analysis history in SQLite.',
+    tags: ['C#', '.NET 10', 'WPF / XAML', 'Roslyn', 'SQLite'],
+    type: 'traffic',
+    icon: Waypoints,
+    link: 'https://codemap-explorer-shujaa396s-projects.vercel.app',
+    linkLabel: 'Explore project website',
+    sourceLink: 'https://github.com/Shujaa396/CodeMap',
+    downloadLink: 'https://github.com/Shujaa396/CodeMap/releases/tag/v1.0.0',
+    github: false,
+  },
+  {
+    number: '02',
     title: 'Black X Original — E-Commerce Store',
     description: 'A full-stack fashion storefront with product and order APIs, an admin dashboard and a MySQL-backed application layer.',
     tags: ['Node.js', 'Express.js', 'MySQL', 'JavaScript'],
@@ -15,7 +28,7 @@ const projects = [
     github: true,
   },
   {
-    number: '02',
+    number: '03',
     title: 'InventoryHub — Inventory Management',
     description: 'A live inventory management app with Supabase email authentication, PostgreSQL persistence, and database-enforced per-user data isolation using Row Level Security.',
     tags: ['JavaScript', 'Supabase Auth', 'PostgreSQL', 'Row Level Security'],
@@ -27,7 +40,7 @@ const projects = [
     github: false,
   },
   {
-    number: '03',
+    number: '04',
     title: 'BatteryGuard — Android App',
     description: 'A Flutter Android app concept exploring battery-level monitoring and device-reported power information.',
     tags: ['Flutter', 'Dart', 'Android'],
@@ -38,7 +51,7 @@ const projects = [
     github: true,
   },
   {
-    number: '04',
+    number: '05',
     title: 'Brightline Facilities — Website Concept',
     description: 'A responsive commercial cleaning website concept with service information, industry messaging and a quote-enquiry journey.',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive design'],
@@ -49,7 +62,7 @@ const projects = [
     github: false,
   },
   {
-    number: '05',
+    number: '06',
     title: 'ReviewGuard AI — AI-Powered GitHub Action',
     description: 'An open-source Python GitHub Action that reviews pull requests for potential correctness, security, maintainability and testing issues, then posts structured AI-generated findings directly on GitHub.',
     tags: ['Python', 'GitHub Actions', 'LLM API Integration', 'Automated Code Review'],
@@ -119,7 +132,7 @@ function ProjectVisual({ type, Icon }) {
           <div className="visual-float visual-float-cart"><Icon size={20} /></div>
         </>
       )}
-      <span className="visual-number">{type === 'cart' ? '01' : type === 'traffic' ? '02' : type === 'power' ? '03' : '04'}</span>
+      <span className="visual-number">{type === 'cart' ? '02' : type === 'traffic' ? '01 / 03' : type === 'power' ? '04' : '05'}</span>
     </div>
   )
 }
@@ -137,7 +150,7 @@ function Projects() {
             More on GitHub <ArrowUpRight size={16} />
           </a>
         </div>
-        <p className="projects-intro">A selection of web, backend and mobile projects. Each card links to its source or live concept so you can explore the implementation.</p>
+        <p className="projects-intro">A selection of web, backend, desktop and mobile projects. Each card links to its source or live project site so you can explore the implementation.</p>
         <div className="projects-grid">
           {projects.map((project, index) => {
             const Icon = project.icon
@@ -166,12 +179,17 @@ function Projects() {
                       <FaGithub size={16} /> View source on GitHub <ArrowUpRight size={15} />
                     </a>
                   )}
+                  {project.downloadLink && (
+                    <a className="project-link" href={project.downloadLink} target="_blank" rel="noopener noreferrer">
+                      Download Windows release <ArrowUpRight size={15} />
+                    </a>
+                  )}
                 </div>
               </motion.article>
             )
           })}
         </div>
-        <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, not a commissioned client project. Other projects link directly to their source repositories.</p>
+        <p className="project-link-note">Brightline Facilities is a self-initiated website concept for a fictional business, not a commissioned client project. Other projects link directly to their source repositories or live project websites.</p>
       </div>
     </section>
   )
