@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useTransform, useScroll } from 'framer-motion'
-import { ArrowUpRight, ShoppingBag, Boxes, Smartphone, Building2 } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import './LaptopShowcase.css'
 
 const projects = [
