@@ -486,3 +486,128 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Floating Meet Shujaa — high-contrast navy / blue / teal palette */
+.meet-widget-panel {
+  color: #f8fafc;
+  background: #071426;
+  border-left-color: rgba(34, 211, 238, .22);
+  box-shadow: -18px 0 60px rgba(2, 8, 23, .48);
+}
+.meet-widget-header {
+  background: linear-gradient(135deg, #071426 0%, #0b1c35 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, .18);
+}
+.meet-widget-brand-icon {
+  border: 1px solid rgba(34, 211, 238, .32);
+  border-radius: 12px;
+  color: #e0f2fe;
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+  box-shadow: 0 5px 18px rgba(37, 99, 235, .24);
+}
+.meet-widget-heading strong { color: #f8fafc; }
+.meet-widget-heading span { color: #a7b5c8; }
+.meet-widget-heading i,
+.meet-widget-online-dot {
+  background: #22c55e;
+  box-shadow: 0 0 9px rgba(34, 197, 94, .48);
+}
+.meet-widget-close {
+  border: 1px solid rgba(148, 163, 184, .24);
+  border-radius: 10px;
+  color: #e2e8f0;
+  background: #17243a;
+}
+.meet-widget-close:hover { border-color: #22d3ee; color: #67e8f9; background: #1d3150; }
+.meet-widget-intro {
+  border-bottom: 1px solid rgba(148, 163, 184, .16);
+  background: radial-gradient(ellipse at 85% 0%, rgba(34, 211, 238, .10), transparent 48%), #0b1c35;
+}
+.meet-widget-kicker { color: #67e8f9; }
+.meet-widget-intro h3 { color: #f8fafc; }
+.meet-widget-intro p { color: #a7b5c8; }
+.meet-widget-messages {
+  background: radial-gradient(ellipse at 80% 15%, rgba(37, 99, 235, .10), transparent 45%), #071426;
+  scrollbar-color: rgba(148, 163, 184, .28) transparent;
+}
+.meet-widget-avatar {
+  border: 1px solid rgba(34, 211, 238, .24);
+  border-radius: 9px;
+  color: #67e8f9;
+  background: rgba(8, 145, 178, .13);
+}
+.meet-widget-bubble {
+  border: 1px solid rgba(148, 163, 184, .16);
+  border-left: 2px solid #22d3ee;
+  border-radius: 13px 13px 13px 4px;
+  color: #dbe7f5;
+  background: #12243c;
+}
+.from-user .meet-widget-bubble {
+  border: 1px solid rgba(34, 211, 238, .2);
+  border-radius: 13px 13px 4px 13px;
+  color: #f8fafc;
+  background: linear-gradient(120deg, #1d4ed8, #0e7490);
+}
+.meet-widget-thinking { color: #a7b5c8; }
+.meet-widget-starters { background: #071426; }
+.meet-widget-starters button {
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: 9px;
+  color: #cbd5e1;
+  background: #10223a;
+}
+.meet-widget-starters button:hover {
+  border-color: rgba(34, 211, 238, .55);
+  color: #67e8f9;
+  background: #142d49;
+}
+.meet-widget-error { color: #fda4af; }
+.meet-widget-composer {
+  border: 1px solid rgba(148, 163, 184, .24);
+  border-radius: 12px;
+  background: #10223a;
+  box-shadow: 0 5px 20px rgba(2, 8, 23, .2);
+}
+.meet-widget-composer:focus-within {
+  border-color: rgba(34, 211, 238, .65);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, .10);
+}
+.meet-widget-composer input { color: #f8fafc; }
+.meet-widget-composer input::placeholder { color: #8fa2bb; }
+.meet-widget-composer button {
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+}
+.meet-widget-composer button:hover:not(:disabled) { background: linear-gradient(135deg, #1d4ed8, #0e7490); }
+.meet-widget-footer {
+  border-top: 1px solid rgba(148, 163, 184, .16);
+  color: #8fa2bb;
+  background: #071426;
+}
+.meet-widget-footer a { color: #67e8f9; }
+.meet-widget-launcher {
+  border: 1px solid rgba(34, 211, 238, .32);
+  border-radius: 16px;
+  color: #f8fafc;
+  background: linear-gradient(135deg, #2563eb, #0891b2) !important;
+  box-shadow: 0 12px 34px rgba(37, 99, 235, .25);
+}
+.meet-widget-launcher:hover {
+  background: linear-gradient(135deg, #1d4ed8, #0e7490) !important;
+  box-shadow: 0 16px 40px rgba(8, 145, 178, .3);
+}
+.meet-widget-launcher-icon {
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 11px;
+  color: #fff;
+  background: rgba(255, 255, 255, .14);
+}
+.meet-widget-backdrop { background: rgba(2, 8, 23, .58); backdrop-filter: blur(4px); }
+@media (max-width: 560px) {
+  .meet-widget-header { background: linear-gradient(135deg, #071426 0%, #0b1c35 100%); }
+  .meet-widget-intro { background: radial-gradient(ellipse at 85% 0%, rgba(34, 211, 238, .10), transparent 48%), #0b1c35; }
+}
